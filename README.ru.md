@@ -407,6 +407,31 @@ DiscrordBotRcon/  Discord-бот и веб-панель (Node.js)
 
 ---
 
+## Документация (`/help`) и ZevvorynPerms
+
+Подробные гайды (с тёмной/светлой темой и переключением RU/EN) вынесены в раздел [`help/`](help/):
+
+- [Все команды сервера и права (`/help/commands`)](help/commands) — полный список команд ядра с фильтрами, уровнями OP (`0..4`), MiniEdit и точными узлами `zevvoryn.command.*` / `minecraft.command.*`.
+- [ZevvorynPerms (`/help/ZevvorynPerms`)](help/ZevvorynPerms) — разбор всех команд `/zp` и `/zevperms`, наследование и веса групп, префиксы слева и **титулы справа** (`meta setsuffix`), веб-редактор (`/zp start`, `/zp load <код>`), мгновенное обновление дерева команд/`F3+F4`, и **плейсхолдеры `%zevvorynperms_*%` / `%zp_*%`** для кастомного TAB и правой панели (Sidebar).
+- [Справочник конфигов (`/help/configs`)](help/configs) — все ключи `misc/misc.settings` и ручной формат `misc/permissions.conf`.
+- [Гайд 1: Авто-установщики и RCON (`/help/1`)](help/1) · [Гайд 2: MiniEdit, миры и 2FA (`/help/2`)](help/2) · [Плагины, плащи и FAQ (`/help/other`)](help/other).
+
+Быстрая шпаргалка по `/zp`:
+
+```text
+/zp start                                         # Кликабельная ссылка на веб-редактор
+/zp load <код>                                    # Применить изменения и обновить игроков
+/zp group vip create                              # Создать группу
+/zp group vip setweight 50                        # Вес сортировки в TAB и приоритета тегов
+/zp group vip meta setprefix &a[VIP] &f           # Префикс слева (чат, TAB, над головой)
+/zp group vip meta setsuffix  &6[Титул]           # Титул справа от ника
+/zp group vip perm set zevvoryn.command.tp true   # Выдать право команде
+/zp user Steve parent set admin                   # Назначить группу (сразу обновляет команды и F3+F4)
+/zp parse Steve %zp_prefix%%player_name%%zp_suffix%
+```
+
+---
+
 ## Дорожная карта
 
 - Крафт и печки

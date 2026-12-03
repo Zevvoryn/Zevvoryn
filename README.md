@@ -416,6 +416,31 @@ Open TCP port `25565` in the Windows firewall.
 
 ---
 
+## Documentation Hub (`/help`) &amp; ZevvorynPerms
+
+Interactive web documentation (with Dark/Light theme and RU/EN toggle) is available under [`help/`](help/):
+
+- [All Commands &amp; Permission Nodes (`/help/commands`)](help/commands) — searchable table of every built-in command, OP level (`0..4`), MiniEdit commands, and `zevvoryn.command.*` / `minecraft.command.*` nodes.
+- [ZevvorynPerms (`/help/ZevvorynPerms`)](help/ZevvorynPerms) — full `/zp` &amp; `/zevperms` guide, permission inheritance &amp; group weights, left prefixes &amp; right-side suffix titles (`meta setprefix` / `meta setsuffix`), built-in web editor (`/zp start` + `/zp load <code>`), live command tree &amp; `F3+F4` sync, and `%zevvorynperms_*%` / `%zp_*%` placeholders (for `misc/tab.properties`, custom TAB, and right-side Scoreboard sidebars).
+- [Configuration Reference (`/help/configs`)](help/configs) — every key in `misc/misc.settings` and manual `misc/permissions.conf` format.
+- [Guide 1: Installers &amp; RCON (`/help/1`)](help/1) · [Guide 2: Admin, MiniEdit &amp; 2FA (`/help/2`)](help/2) · [Plugins, Capes &amp; FAQ (`/help/other`)](help/other).
+
+Quick ZevvorynPerms commands:
+
+```text
+/zp start                                         # Open clickable web editor URL
+/zp load <code>                                   # Apply snapshot and refresh all players
+/zp group vip create                              # Create a group
+/zp group vip setweight 50                        # TAB sort & priority weight
+/zp group vip meta setprefix &a[VIP] &f           # Left prefix (chat, TAB, overhead)
+/zp group vip meta setsuffix  &6[Title]           # Right-side title after name
+/zp group vip perm set zevvoryn.command.tp true   # Grant node
+/zp user Steve parent set admin                   # Assign group (updates tree & F3+F4 live)
+/zp parse Steve %zp_prefix%%player_name%%zp_suffix%
+```
+
+---
+
 ## Roadmap
 
 - Crafting and furnaces

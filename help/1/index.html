@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Гайд 1: Установка, запуск и конфиги | Zevvoryn</title>
-  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+  <title>Гайд 1: Авто-установщик, запуск, конфиги и RCON | Zevvoryn</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -28,45 +28,57 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1 class="ru">Инструкция #1 — Быстрый старт, конфиги и RCON</h1>
-      <h1 class="en">Guide #1 — Quick Start, Configs &amp; RCON</h1>
-      <p class="ru">Как установить сервер Zevvoryn (Windows / Linux), пройти мастер первого запуска, настроить <code>settings.properties</code>, <code>misc/misc.settings</code>, <code>misc/tab.properties</code>, операторов <code>ops.json</code> и удалённую консоль RCON.</p>
-      <p class="en">How to install Zevvoryn (Windows / Linux), complete the setup wizard, configure <code>settings.properties</code>, <code>misc/misc.settings</code>, <code>misc/tab.properties</code>, <code>ops.json</code>, and RCON.</p>
+      <h1 class="ru">Инструкция #1 — Авто-установщик, первый запуск и RCON</h1>
+      <h1 class="en">Guide #1 — Auto Installer, First Run &amp; RCON</h1>
+      <p class="ru">Установка готовой сборки через официальные установщики Windows (`install_windows.ps1`) и Linux (`install_linux.sh`), запуск через `run_server.bat` / `run_server.sh`, мастер первого запуска и настройка RCON.</p>
+      <p class="en">Installing prebuilt releases via the official Windows (`install_windows.ps1`) and Linux (`install_linux.sh`) installers, launching via `run_server.bat` / `run_server.sh`, first-run wizard, and RCON setup.</p>
     </section>
 
     <section class="section">
-      <h2 class="ru">1. Установка и первый запуск</h2>
-      <h2 class="en">1. Installation &amp; First Run</h2>
+      <h2 class="ru">1. Быстрая установка через авто-установщик (рекомендуется)</h2>
+      <h2 class="en">1. Quick Setup via Auto Installer (Recommended)</h2>
       <div class="grid">
         <div class="card">
-          <h3>Windows</h3>
-          <pre><button class="copy-btn" data-copy>Копировать</button><code># В папке сборки / установки:
-zevvoryn_server.exe</code></pre>
-          <p class="ru">При первом запуске (если рядом нет <code>settings.properties</code>) откроется мастер: выберите язык (<code>rus</code>/<code>eng</code>), порт (по умолчанию <code>25565</code>), режим онлайн/оффлайн (<code>online-mode</code>) и параметры плагинов.</p>
-          <p class="en">On first launch without <code>settings.properties</code>, a terminal wizard asks for language, port (default <code>25565</code>), auth mode, and plugin runtimes.</p>
+          <h3>Windows (PowerShell)</h3>
+          <pre><button class="copy-btn" data-copy>Копировать</button><code># Безопасный способ: скачать и просмотреть скрипт перед запуском
+$installer = "$env:TEMP\install_zevvoryn.ps1"
+Invoke-WebRequest "https://raw.githubusercontent.com/Zevvoryn/Zevvoryn/main/install_windows.ps1" -OutFile $installer
+notepad $installer
+powershell -ExecutionPolicy Bypass -File $installer
+
+# Или одной строкой:
+irm https://raw.githubusercontent.com/Zevvoryn/Zevvoryn/main/install_windows.ps1 | iex</code></pre>
+          <p class="ru">Установщик спросит язык (RU/EN) и папку установки, сам скачает готовую сборку Windows x64 и создаст лаунчер <code>run_server.bat</code>. Компилятор не нужен. Повторный запуск обновляет бинарник.</p>
+          <p class="en">Prompts for language and target folder, downloads the Windows x64 release, and creates <code>run_server.bat</code>. Re-run anytime to update.</p>
         </div>
         <div class="card">
-          <h3>Linux</h3>
-          <pre><button class="copy-btn" data-copy>Копировать</button><code>chmod +x install_linux.sh
-./install_linux.sh
+          <h3>Linux (Bash)</h3>
+          <pre><button class="copy-btn" data-copy>Копировать</button><code>curl -fL https://raw.githubusercontent.com/Zevvoryn/Zevvoryn/main/install_linux.sh -o install_linux.sh
+bash install_linux.sh
 ./run_server.sh</code></pre>
-          <p class="ru"><code>run_server.sh</code> запускает сервер из папки установки, чтобы <code>world/</code>, <code>logs/</code> и <code>misc/</code> не смешивались с исходниками.</p>
-          <p class="en"><code>run_server.sh</code> runs the binary from its dedicated directory so world saves and configs stay clean.</p>
+          <p class="ru">Скачивает готовую сборку Linux x86_64 в выбранную папку (по умолчанию <code>Рабочий стол/zevvoryn/release</code>) и создаёт <code>run_server.sh</code>. Лаунчер запускает сервер именно из папки установки, чтобы <code>world/</code>, <code>logs/</code> и <code>misc/</code> не смешивались с исходниками.</p>
+          <p class="en">Downloads the Linux x86_64 release and creates <code>run_server.sh</code> so world saves, logs, and configs stay in the install folder.</p>
         </div>
+      </div>
+      <div class="note">
+        <span class="ru"><b>Требуется места на диске:</b> минимум 1 ГБ (для миров и тестов рекомендуется 5+ ГБ). В сборках из исходников можно также собирать вручную через <code>cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build</code>.</span>
+        <span class="en"><b>Disk space:</b> at least 1 GB free (5+ GB recommended for worlds). Source builds are also supported via CMake + Ninja.</span>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="ru">2. Основные файлы конфигурации</h2>
-      <h2 class="en">2. Core Configuration Files</h2>
+      <h2 class="ru">2. Мастер первого запуска и основные файлы</h2>
+      <h2 class="en">2. First-Run Wizard &amp; Main Files</h2>
+      <p class="ru">При первом старте (когда <code>settings.properties</code> ещё нет рядом с сервером) открывается мастер настройки в консоли: язык (<code>rus</code>/<code>eng</code>), порт, режим игры, сложность, дальность прорисовки, белый список, RCON, Discord-бот, веб-панель и (в сборках с плагинами) включение C++ / Luau / Java.</p>
+      <p class="en">If <code>settings.properties</code> does not exist yet, an interactive setup wizard configures language, port, gamemode, RCON, Discord panel, and plugin runtimes.</p>
       <table>
         <thead><tr><th><span class="ru">Файл</span><span class="en">File</span></th><th><span class="ru">Назначение</span><span class="en">Purpose</span></th></tr></thead>
         <tbody>
-          <tr><td><code>settings.properties</code></td><td><span class="ru">Главный конфиг: порт (<code>25565</code>), <code>max-players</code>, <code>view-distance</code>, <code>online-mode</code>, <code>language</code>, RCON (<code>enable-rcon</code>, <code>rcon.port</code>, <code>rcon.password</code>), включение плагинов.</span><span class="en">Main config: port, max players, view distance, auth mode, language, RCON, plugin runtimes.</span></td></tr>
-          <tr><td><code>misc/misc.settings</code></td><td><span class="ru">Тонкие настройки фич сервера: <code>enable-permissions-system</code>, <code>enable-chat-prefixes</code>, <code>enable-tab-header-footer</code>, спавн-команды, авторизация <code>/login</code>/<code>/register</code>, MiniEdit.</span><span class="en">Feature toggles: ZevvorynPerms, chat/TAB prefixes, TAB header/footer, auth, spawn commands, MiniEdit.</span></td></tr>
-          <tr><td><code>misc/permissions.conf</code></td><td><span class="ru">База групп, весов, префиксов, суффиксов/титулов и узлов прав ZevvorynPerms.</span><span class="en">ZevvorynPerms groups, weights, prefixes, suffixes/titles, and permission nodes.</span></td></tr>
-          <tr><td><code>misc/tab.properties</code></td><td><span class="ru">Оформление шапки и подвала TAB-листа (поддерживает <code>&amp;</code>-цвета и плейсхолдеры <code>%zp_*%</code>, <code>%player_*%</code>, <code>%server_*%</code>).</span><span class="en">TAB header/footer layout with color codes and live placeholders.</span></td></tr>
-          <tr><td><code>ops.json</code></td><td><span class="ru">Список ванильных операторов с уровнем доступа <code>1..4</code> (управляется через <code>/op</code> и <code>/deop</code>).</span><span class="en">Vanilla operator list (<code>/op</code> / <code>/deop</code>).</span></td></tr>
+          <tr><td><code>settings.properties</code></td><td><span class="ru">Порт (<code>25565</code>), <code>max-players</code>, <code>view-distance</code>, <code>online-mode</code>, <code>language</code>, RCON и включение рантаймов плагинов.</span><span class="en">Main server config: port, max-players, view-distance, RCON, plugin toggles.</span></td></tr>
+          <tr><td><code>misc/misc.settings</code></td><td><span class="ru">Настройки ZevvorynPerms, префиксов в чате/TAB, авторизации <code>/login</code>, спавна и MiniEdit (<a href="/Zevvoryn/help/configs">все ключи</a>).</span><span class="en">Feature toggles for ZevvorynPerms, prefixes, auth, spawn, and MiniEdit (<a href="/Zevvoryn/help/configs">full key reference</a>).</span></td></tr>
+          <tr><td><code>misc/permissions.conf</code></td><td><span class="ru">Группы, веса, префиксы, титулы (<code>suffix</code>) и узлы прав ZevvorynPerms.</span><span class="en">ZevvorynPerms groups, weights, prefixes, suffixes, and nodes.</span></td></tr>
+          <tr><td><code>misc/tab.properties</code></td><td><span class="ru">Шапка и подвал TAB-листа (поддерживает <code>&amp;</code>-цвета и плейсхолдеры <code>%zp_*%</code>, <code>%player_*%</code>, <code>%server_*%</code>).</span><span class="en">TAB header/footer with color codes and placeholders.</span></td></tr>
+          <tr><td><code>ops.json</code></td><td><span class="ru">Список ванильных операторов <code>1..4</code> (команды <code>/op</code> и <code>/deop</code>).</span><span class="en">Vanilla operator levels (<code>/op</code> / <code>/deop</code>).</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -82,28 +94,14 @@ enable-rcon=true
 rcon.port=25575
 rcon.password=YourStrongPassword</code></pre>
       <div class="note">
-        <span class="ru">Чтобы заходили друзья по локальной сети или внешнему IP, разрешите входящий TCP-трафик на порт <code>25565</code> в брандмауэре Windows / роутере. Порт RCON (<code>25575</code>) не открывайте наружу без необходимости.</span>
-        <span class="en">Allow incoming TCP port <code>25565</code> in Windows Firewall / router for multiplayer. Keep RCON port <code>25575</code> restricted to localhost or trusted admin hosts.</span>
+        <span class="ru">Чтобы заходили друзья по сети, откройте входящий TCP-порт <code>25565</code> в брандмауэре Windows / роутере. Порт RCON (<code>25575</code>) держите закрытым извне.</span>
+        <span class="en">Open TCP port <code>25565</code> in Windows Firewall / router for players; keep RCON (<code>25575</code>) restricted.</span>
       </div>
-    </section>
-
-    <section class="section">
-      <h2 class="ru">4. Типичный первый сценарий админа</h2>
-      <h2 class="en">4. First-Time Admin Checklist</h2>
-      <pre><button class="copy-btn" data-copy>Копировать</button><code># В консоли сервера:
-op YourNick 4
-zp user YourNick parent set admin
-zp group vip create
-zp group vip setweight 50
-zp group vip meta setprefix &amp;a[VIP] &amp;f
-zp group vip meta setsuffix  &amp;e[Донат]
-zp user FriendNick parent add vip
-reload</code></pre>
     </section>
 
     <footer>
       <span><a href="/Zevvoryn/help/ZevvorynPerms">← ZevvorynPerms (/zp)</a></span>
-      <span><a href="/Zevvoryn/help/2">→ /help/2 · <span class="ru">Команды, MiniEdit и миры</span><span class="en">Commands, MiniEdit &amp; Worlds</span></a></span>
+      <span><a href="/Zevvoryn/help/commands">→ <span class="ru">Все команды и права</span><span class="en">All Commands &amp; Perms</span></a></span>
     </footer>
   </main>
 
@@ -127,6 +125,6 @@ reload</code></pre>
       });
     });
   </script>
-  <script src="/Zevvoryn/help/assets/theme.js"></script>
+  <script src="/Zevvoryn/help/assets/theme.js?v=4"></script>
 </body>
 </html>
