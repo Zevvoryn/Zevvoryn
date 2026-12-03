@@ -7,6 +7,8 @@
 
 **Русский** · [English](README.md)
 
+📚 **Документация:** [Раздел Help](help/) · [ZevvorynPerms (/zp), титулы и плейсхолдеры](help/ZevvorynPerms) · [Гайд 1: Старт и конфиги](help/1) · [Гайд 2: Админ и MiniEdit](help/2) · [Плагины и FAQ](help/other)
+
 ![version](https://img.shields.io/badge/version-0.2.0--alpha-orange)
 ![status](https://img.shields.io/badge/status-alpha%20%C2%B7%20unstable-red)
 ![minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green)

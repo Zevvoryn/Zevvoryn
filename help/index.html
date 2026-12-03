@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zevvoryn Help — Документация и гайды</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/help/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">MC 1.21.1 · Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="/Zevvoryn/help/">Help</a>
+        <a href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a href="/Zevvoryn/help/1">1 · <span class="ru">Быстрый старт</span><span class="en">Quick Start</span></a>
+        <a href="/Zevvoryn/help/2">2 · <span class="ru">Админ &amp; MiniEdit</span><span class="en">Admin &amp; MiniEdit</span></a>
+        <a href="/Zevvoryn/help/other"><span class="ru">Другое</span><span class="en">Other</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">Центр документации Zevvoryn</h1>
+      <h1 class="en">Zevvoryn Documentation Hub</h1>
+      <p class="ru">Пошаговые инструкции по запуску, настройке прав и титулов (ZevvorynPerms), плейсхолдерам для кастомного TAB / боковой панели справа, командам администратора, плагинам и решению частых проблем.</p>
+      <p class="en">Step-by-step guides for server setup, ZevvorynPerms roles/titles, placeholders for custom TAB &amp; right sidebar scoreboards, admin tools, plugins, and troubleshooting.</p>
+      <div class="chips">
+        <span class="chip">Minecraft Java 1.21.1</span>
+        <span class="chip">ZevvorynPerms (/zp)</span>
+        <span class="chip">Placeholders (%zp_*)</span>
+        <span class="chip">C++ · Luau · JVM Plugins</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <a class="card" href="/Zevvoryn/help/ZevvorynPerms">
+        <h3>ZevvorynPerms (/zp)</h3>
+        <p class="ru">Полный справочник команд <code>/zp</code> и <code>/zevperms</code>, ноды прав, наследование групп, титулы слева и справа, веб-редактор и <b>все плейсхолдеры</b> для TAB и боковой панели справа.</p>
+        <p class="en">Complete reference for <code>/zp</code> &amp; <code>/zevperms</code> commands, permission nodes, groups, left/right titles, web editor, and <b>all placeholders</b> for custom TAB &amp; right sidebar.</p>
+      </a>
+      <a class="card" href="/Zevvoryn/help/1">
+        <h3>/help/1 · <span class="ru">Установка и конфиги</span><span class="en">Setup &amp; Configs</span></h3>
+        <p class="ru">Запуск на Windows и Linux, мастер первого запуска, <code>settings.properties</code>, <code>misc/misc.settings</code>, <code>misc/tab.properties</code>, <code>ops.json</code> и RCON.</p>
+        <p class="en">Windows &amp; Linux installation, first-run wizard, <code>settings.properties</code>, <code>misc/misc.settings</code>, <code>misc/tab.properties</code>, <code>ops.json</code>, and RCON setup.</p>
+      </a>
+      <a class="card" href="/Zevvoryn/help/2">
+        <h3>/help/2 · <span class="ru">Команды, MiniEdit и миры</span><span class="en">Commands, MiniEdit &amp; Worlds</span></h3>
+        <p class="ru">Все команды администратора, встроенный редактор регионов <b>MiniEdit</b> (<code>//wand</code>, <code>//set</code>, <code>//copy</code>), перенос миров Anvil, <code>/save-all</code>, <code>/reload</code>, 2FA-авторизация.</p>
+        <p class="en">Admin commands reference, built-in <b>MiniEdit</b> region editor (<code>//wand</code>, <code>//set</code>, <code>//copy</code>), Anvil world migration, backups, and 2FA auth.</p>
+      </a>
+      <a class="card" href="/Zevvoryn/help/other">
+        <h3>/help/other · <span class="ru">Плагины, плащи, FAQ</span><span class="en">Plugins, Capes &amp; FAQ</span></h3>
+        <p class="ru">Плагины C++ / Luau / Java (JVM), API прав и плейсхолдеров, кастомный TAB и правый Scoreboard, плащи <code>/cape</code>, скины, элитры и решение частых ошибок.</p>
+        <p class="en">C++ / Luau / Java plugins, API hooks &amp; placeholders, custom TAB &amp; right sidebar, capes <code>/cape</code>, skins, elytra, and troubleshooting.</p>
+      </a>
+    </div>
+
+    <footer>
+      <span>Zevvoryn Docs · <a href="https://github.com/Zevvoryn/Zevvoryn">GitHub (Public)</a></span>
+      <span><a href="/Zevvoryn/help/">← <span class="ru">На главную</span><span class="en">Back to Home</span></a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+  </script>
+</body>
+</html>

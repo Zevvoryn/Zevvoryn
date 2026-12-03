@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гайд 1: Установка, запуск и конфиги | Zevvoryn</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">/help/1 · Start &amp; Configs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/Zevvoryn/help/">Help</a>
+        <a href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a class="active" href="/Zevvoryn/help/1">1 · <span class="ru">Старт</span><span class="en">Start</span></a>
+        <a href="/Zevvoryn/help/2">2 · <span class="ru">Админ &amp; MiniEdit</span><span class="en">Admin &amp; MiniEdit</span></a>
+        <a href="/Zevvoryn/help/other"><span class="ru">Другое</span><span class="en">Other</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">Инструкция #1 — Быстрый старт, конфиги и RCON</h1>
+      <h1 class="en">Guide #1 — Quick Start, Configs &amp; RCON</h1>
+      <p class="ru">Как установить сервер Zevvoryn (Windows / Linux), пройти мастер первого запуска, настроить <code>settings.properties</code>, <code>misc/misc.settings</code>, <code>misc/tab.properties</code>, операторов <code>ops.json</code> и удалённую консоль RCON.</p>
+      <p class="en">How to install Zevvoryn (Windows / Linux), complete the setup wizard, configure <code>settings.properties</code>, <code>misc/misc.settings</code>, <code>misc/tab.properties</code>, <code>ops.json</code>, and RCON.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">1. Установка и первый запуск</h2>
+      <h2 class="en">1. Installation &amp; First Run</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Windows</h3>
+          <pre><button class="copy-btn" data-copy>Копировать</button><code># В папке сборки / установки:
+zevvoryn_server.exe</code></pre>
+          <p class="ru">При первом запуске (если рядом нет <code>settings.properties</code>) откроется мастер: выберите язык (<code>rus</code>/<code>eng</code>), порт (по умолчанию <code>25565</code>), режим онлайн/оффлайн (<code>online-mode</code>) и параметры плагинов.</p>
+          <p class="en">On first launch without <code>settings.properties</code>, a terminal wizard asks for language, port (default <code>25565</code>), auth mode, and plugin runtimes.</p>
+        </div>
+        <div class="card">
+          <h3>Linux</h3>
+          <pre><button class="copy-btn" data-copy>Копировать</button><code>chmod +x install_linux.sh
+./install_linux.sh
+./run_server.sh</code></pre>
+          <p class="ru"><code>run_server.sh</code> запускает сервер из папки установки, чтобы <code>world/</code>, <code>logs/</code> и <code>misc/</code> не смешивались с исходниками.</p>
+          <p class="en"><code>run_server.sh</code> runs the binary from its dedicated directory so world saves and configs stay clean.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">2. Основные файлы конфигурации</h2>
+      <h2 class="en">2. Core Configuration Files</h2>
+      <table>
+        <thead><tr><th><span class="ru">Файл</span><span class="en">File</span></th><th><span class="ru">Назначение</span><span class="en">Purpose</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>settings.properties</code></td><td><span class="ru">Главный конфиг: порт (<code>25565</code>), <code>max-players</code>, <code>view-distance</code>, <code>online-mode</code>, <code>language</code>, RCON (<code>enable-rcon</code>, <code>rcon.port</code>, <code>rcon.password</code>), включение плагинов.</span><span class="en">Main config: port, max players, view distance, auth mode, language, RCON, plugin runtimes.</span></td></tr>
+          <tr><td><code>misc/misc.settings</code></td><td><span class="ru">Тонкие настройки фич сервера: <code>enable-permissions-system</code>, <code>enable-chat-prefixes</code>, <code>enable-tab-header-footer</code>, спавн-команды, авторизация <code>/login</code>/<code>/register</code>, MiniEdit.</span><span class="en">Feature toggles: ZevvorynPerms, chat/TAB prefixes, TAB header/footer, auth, spawn commands, MiniEdit.</span></td></tr>
+          <tr><td><code>misc/permissions.conf</code></td><td><span class="ru">База групп, весов, префиксов, суффиксов/титулов и узлов прав ZevvorynPerms.</span><span class="en">ZevvorynPerms groups, weights, prefixes, suffixes/titles, and permission nodes.</span></td></tr>
+          <tr><td><code>misc/tab.properties</code></td><td><span class="ru">Оформление шапки и подвала TAB-листа (поддерживает <code>&amp;</code>-цвета и плейсхолдеры <code>%zp_*%</code>, <code>%player_*%</code>, <code>%server_*%</code>).</span><span class="en">TAB header/footer layout with color codes and live placeholders.</span></td></tr>
+          <tr><td><code>ops.json</code></td><td><span class="ru">Список ванильных операторов с уровнем доступа <code>1..4</code> (управляется через <code>/op</code> и <code>/deop</code>).</span><span class="en">Vanilla operator list (<code>/op</code> / <code>/deop</code>).</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">3. Быстрая настройка RCON и сети</h2>
+      <h2 class="en">3. RCON &amp; Networking Setup</h2>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code># settings.properties
+server-port=25565
+server-ip=0.0.0.0
+online-mode=false
+enable-rcon=true
+rcon.port=25575
+rcon.password=YourStrongPassword</code></pre>
+      <div class="note">
+        <span class="ru">Чтобы заходили друзья по локальной сети или внешнему IP, разрешите входящий TCP-трафик на порт <code>25565</code> в брандмауэре Windows / роутере. Порт RCON (<code>25575</code>) не открывайте наружу без необходимости.</span>
+        <span class="en">Allow incoming TCP port <code>25565</code> in Windows Firewall / router for multiplayer. Keep RCON port <code>25575</code> restricted to localhost or trusted admin hosts.</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">4. Типичный первый сценарий админа</h2>
+      <h2 class="en">4. First-Time Admin Checklist</h2>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code># В консоли сервера:
+op YourNick 4
+zp user YourNick parent set admin
+zp group vip create
+zp group vip setweight 50
+zp group vip meta setprefix &amp;a[VIP] &amp;f
+zp group vip meta setsuffix  &amp;e[Донат]
+zp user FriendNick parent add vip
+reload</code></pre>
+    </section>
+
+    <footer>
+      <span><a href="/Zevvoryn/help/ZevvorynPerms">← ZevvorynPerms (/zp)</a></span>
+      <span><a href="/Zevvoryn/help/2">→ /help/2 · <span class="ru">Команды, MiniEdit и миры</span><span class="en">Commands, MiniEdit &amp; Worlds</span></a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement.querySelector('code')?.innerText || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = root.dataset.lang === 'en' ? 'Copied!' : 'Скопировано!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>

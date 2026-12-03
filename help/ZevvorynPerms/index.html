@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZevvorynPerms (/zp) — Команды, титулы и плейсхолдеры | Zevvoryn</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">ZevvorynPerms · /zp</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/Zevvoryn/help/">Help</a>
+        <a class="active" href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a href="/Zevvoryn/help/1">1 · <span class="ru">Старт</span><span class="en">Start</span></a>
+        <a href="/Zevvoryn/help/2">2 · <span class="ru">Админ &amp; MiniEdit</span><span class="en">Admin &amp; MiniEdit</span></a>
+        <a href="/Zevvoryn/help/other"><span class="ru">Другое</span><span class="en">Other</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">ZevvorynPerms — Полное руководство</h1>
+      <h1 class="en">ZevvorynPerms — Complete Guide</h1>
+      <p class="ru">Встроенная система прав, групп, временных привилегий, титулов (слева и справа), цветовых тегов (чат + TAB + над головой), веб-редактора <code>/zp start</code> и плейсхолдеров для кастомного TAB и правой панели (Sidebar).</p>
+      <p class="en">Built-in permissions, groups, temporary grants, left/right titles, chat/TAB/overhead tags, web editor <code>/zp start</code>, and placeholders for custom TAB and right-side Scoreboard sidebars.</p>
+      <div class="chips">
+        <span class="chip">/zp · /zevperms</span>
+        <span class="chip">misc/permissions.conf</span>
+        <span class="chip">Live Command Tree</span>
+        <span class="chip">%zevvorynperms_*% · %zp_*% · %luckperms_*%</span>
+      </div>
+    </section>
+
+    <nav class="toc">
+      <a href="#nodes" class="ru">1. Что такое узел (node)</a>
+      <a href="#nodes" class="en">1. Permission Nodes</a>
+      <a href="#commands" class="ru">2. Все команды /zp</a>
+      <a href="#commands" class="en">2. All /zp Commands</a>
+      <a href="#titles" class="ru">3. Титулы (слева и справа)</a>
+      <a href="#titles" class="en">3. Titles (Left &amp; Right)</a>
+      <a href="#placeholders" class="ru">4. Плейсхолдеры и панель справа</a>
+      <a href="#placeholders" class="en">4. Placeholders &amp; Right Sidebar</a>
+      <a href="#web" class="ru">5. Веб-редактор</a>
+      <a href="#web" class="en">5. Web Editor</a>
+      <a href="#config" class="ru">6. Конфиги и отключение</a>
+      <a href="#config" class="en">6. Configs &amp; Disabling</a>
+    </nav>
+
+    <section class="section" id="nodes">
+      <h2 class="ru">1. Что такое узел права (permission node)</h2>
+      <h2 class="en">1. What is a Permission Node?</h2>
+      <p class="ru"><b>Узел права (node)</b> — это текстовый ключ через точку, который разрешает или запрещает конкретное действие или команду. Например: <code>zevvoryn.command.tp</code> разрешает <code>/tp</code>.</p>
+      <p class="en">A <b>permission node</b> is a dot-separated key that allows or denies a specific command or feature. For example, <code>zevvoryn.command.tp</code> grants access to <code>/tp</code>.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th><span class="ru">Узел</span><span class="en">Node</span></th>
+            <th><span class="ru">Что даёт</span><span class="en">Grants</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>*</code></td><td><span class="ru">Все права на сервере (включая все команды, MiniEdit, веб-редактор и F3+F4)</span><span class="en">All permissions on the server (commands, MiniEdit, web editor, F3+F4)</span></td></tr>
+          <tr><td><code>zevvoryn.command.*</code></td><td><span class="ru">Доступ ко всем встроенным командам сервера</span><span class="en">Access to all built-in server commands</span></td></tr>
+          <tr><td><code>zevvoryn.command.&lt;команда&gt;</code></td><td><span class="ru">Доступ к конкретной команде (<code>tp</code>, <code>gamemode</code>, <code>kick</code>, <code>tps</code>, <code>zp</code>, <code>setblock</code>, <code>op</code>...)</span><span class="en">Access to a specific command (<code>tp</code>, <code>gamemode</code>, <code>kick</code>, <code>tps</code>, <code>zp</code>, <code>setblock</code>, <code>op</code>...)</span></td></tr>
+          <tr><td><code>minecraft.command.&lt;команда&gt;</code></td><td><span class="ru">Альтернативный ванильный формат (тоже принимается ядром)</span><span class="en">Vanilla-style alias (also accepted by the server)</span></td></tr>
+          <tr><td><code>zevvorynperms.web</code></td><td><span class="ru">Доступ к веб-редактору (<code>/zp start</code>, <code>/zp status</code>, <code>/zp load</code>)</span><span class="en">Web editor access (<code>/zp start</code>, <code>/zp status</code>, <code>/zp load</code>)</span></td></tr>
+          <tr><td><code>zevvoryn.miniedit.use</code></td><td><span class="ru">Использование редактора регионов MiniEdit (<code>//wand</code>, <code>//set</code>, <code>//copy</code>...)</span><span class="en">MiniEdit cuboid editor access (<code>//wand</code>, <code>//set</code>, <code>//copy</code>...)</span></td></tr>
+          <tr><td><code>zevvoryn.auth.admin</code></td><td><span class="ru">Управление системой авторизации (<code>/z auth ...</code>)</span><span class="en">Auth administration (<code>/z auth ...</code>)</span></td></tr>
+          <tr><td><code>zevvoryn.login</code> / <code>zevvoryn.register</code> / <code>zevvoryn.2fa</code></td><td><span class="ru">Команды входа/регистрации/2FA (<code>login</code> и <code>register</code> разрешены по умолчанию)</span><span class="en">Login/register/2FA access (<code>login</code> &amp; <code>register</code> enabled by default)</span></td></tr>
+          <tr><td><code>-zevvoryn.command.stop</code> (или <code>false</code>)</td><td><span class="ru"><b>Отрицание</b>: явно запрещает узел даже при наличии <code>*</code> или унаследованных прав</span><span class="en"><b>Negation</b>: explicitly denies a node even when inheriting <code>*</code></span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <span class="ru"><b>Как это работает:</b> При выдаче или снятии прав/групп через <code>/zp</code> сервер <b>мгновенно</b> обновляет чат, TAB-лист, тег над головой и <b>дерево команд клиента (Tab-подсказки и F3+F4)</b> — перезаходить не нужно!</span>
+        <span class="en"><b>Live sync:</b> Updating permissions or groups via <code>/zp</code> immediately refreshes chat tags, TAB sorting/display, overhead nametags, and the client's <b>command tree &amp; F3+F4 switcher</b> without reconnecting.</span>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <h2 class="ru">2. Все команды /zp (/zevperms)</h2>
+      <h2 class="en">2. All /zp (/zevperms) Commands</h2>
+      <input class="search-bar" id="cmdSearch" type="search" placeholder="Поиск команды (например: setsuffix, setweight, parse, addtemp, reload)..." />
+
+      <div id="cmdGroups">
+        <h3 class="ru">Общие команды и веб-редактор</h3>
+        <h3 class="en">General &amp; Web Editor</h3>
+        <table class="cmd-table">
+          <thead><tr><th style="width:42%"><span class="ru">Команда</span><span class="en">Command</span></th><th><span class="ru">Описание и пример</span><span class="en">Description &amp; Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>/zp help</code></td><td><span class="ru">Показывает полную шпаргалку по всем командам и узлам прав прямо в чате или консоли.</span><span class="en">Prints the full in-game / console command &amp; node cheat sheet.</span></td></tr>
+            <tr><td><code>/zp start</code></td><td><span class="ru">Запускает встроенный веб-редактор прав и отправляет <b>кликабельную ссылку</b> в чат. Право: <code>zevvorynperms.web</code> или OP 3+.</span><span class="en">Starts the built-in web editor and sends a clickable URL in chat. Node: <code>zevvorynperms.web</code>.</span></td></tr>
+            <tr><td><code>/zp stop</code></td><td><span class="ru">Останавливает веб-редактор и закрывает сессионный токен.</span><span class="en">Stops the web editor session.</span></td></tr>
+            <tr><td><code>/zp status</code></td><td><span class="ru">Показывает, запущен ли веб-редактор, и повторно выводит кликабельную ссылку.</span><span class="en">Shows whether the web editor is running and prints its URL.</span></td></tr>
+            <tr><td><code>/zp load &lt;код&gt;</code></td><td><span class="ru">Применяет изменения из веб-редактора, сохраняет <code>misc/permissions.conf</code> и сразу обновляет всем игрокам теги и команды. Пример: <code>/zp load G269FAZL</code></span><span class="en">Applies a web editor snapshot, saves <code>misc/permissions.conf</code>, and refreshes all online players. Example: <code>/zp load G269FAZL</code></span></td></tr>
+            <tr><td><code>/zp reload</code></td><td><span class="ru">Перечитывает <code>misc/permissions.conf</code> с диска (после ручной правки) и обновляет игроков.</span><span class="en">Reloads <code>misc/permissions.conf</code> from disk and refreshes online players.</span></td></tr>
+            <tr><td><code>/zp check &lt;ник&gt; &lt;узел&gt;</code></td><td><span class="ru">Проверяет, есть ли у игрока право (<code>true</code>/<code>false</code>). Пример: <code>/zp check Steve zevvoryn.command.tp</code></span><span class="en">Checks whether a player has a node. Example: <code>/zp check Steve zevvoryn.command.tp</code></span></td></tr>
+            <tr><td><code>/zp parse &lt;ник&gt; &lt;текст&gt;</code></td><td><span class="ru">Подставляет плейсхолдеры для указанного игрока и показывает результат. Пример: <code>/zp parse Steve %zp_prefix%%player_name%%zp_suffix%</code></span><span class="en">Parses placeholders for a player and prints the resolved text. Example: <code>/zp parse Steve %zp_prefix%%player_name%%zp_suffix%</code></span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="ru">Команды групп: <code>/zp group ...</code></h3>
+        <h3 class="en">Group Commands: <code>/zp group ...</code></h3>
+        <table class="cmd-table">
+          <thead><tr><th style="width:45%"><span class="ru">Команда</span><span class="en">Command</span></th><th><span class="ru">Что делает и пример</span><span class="en">Description &amp; Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>/zp group list</code></td><td><span class="ru">Список всех групп с их весом (<code>w=</code>) и префиксом.</span><span class="en">Lists all groups with weights and prefixes.</span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; create</code></td><td><span class="ru">Создаёт новую группу. Пример: <code>/zp group vip create</code></span><span class="en">Creates a group. Example: <code>/zp group vip create</code></span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; delete</code></td><td><span class="ru">Удаляет группу (<code>default</code> защищена). Пример: <code>/zp group vip delete</code></span><span class="en">Deletes a group (<code>default</code> is protected).</span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; info</code></td><td><span class="ru">Показывает вес, префикс, суффикс, родителей и количество прав группы.</span><span class="en">Shows weight, prefix, suffix, parents, and node count.</span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; setweight &lt;число&gt;</code></td><td><span class="ru">Задаёт вес от <code>-1000000</code> до <code>1000000</code>. Чем больше вес, тем выше игрок в TAB и тем сильнее приоритет префикса/прав. Пример: <code>/zp group vip setweight 50</code></span><span class="en">Sets priority weight (higher = higher in TAB &amp; wins meta conflicts). Example: <code>/zp group vip setweight 50</code></span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; perm set &lt;узел&gt; [true|false]</code></td><td><span class="ru">Выдаёт (<code>true</code> по умолчанию) или запрещает (<code>false</code>) право группе. Пример: <code>/zp group vip perm set zevvoryn.command.tp true</code></span><span class="en">Sets or denies a group node. Example: <code>/zp group vip perm set zevvoryn.command.tp true</code></span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; perm unset &lt;узел&gt;</code></td><td><span class="ru">Удаляет узел у группы. Пример: <code>/zp group vip perm unset zevvoryn.command.tp</code></span><span class="en">Removes a node from a group.</span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; perm settemp &lt;узел&gt; [true|false] &lt;время&gt;</code></td><td><span class="ru">Временное право группе (формат времени: <code>30s</code>, <code>10m</code>, <code>2h</code>, <code>7d</code>). Пример: <code>/zp group vip perm settemp zevvoryn.miniedit.use 1h</code></span><span class="en">Temporary permission on a group (<code>30s</code>, <code>10m</code>, <code>2h</code>, <code>7d</code>).</span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; parent add|remove &lt;предок&gt;</code></td><td><span class="ru">Наследование прав другой группы. Пример: <code>/zp group vip parent add default</code></span><span class="en">Adds or removes parent group inheritance. Example: <code>/zp group vip parent add default</code></span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; meta setprefix &lt;текст&gt;</code></td><td><span class="ru">Задаёт префикс <b>слева</b> от ника. Пример: <code>/zp group vip meta setprefix &amp;a[VIP] &amp;f</code></span><span class="en">Sets prefix on the <b>left</b> of names. Example: <code>/zp group vip meta setprefix &amp;a[VIP] &amp;f</code></span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; meta setsuffix &lt;текст&gt;</code></td><td><span class="ru">Задаёт суффикс / <b>титул справа</b> от ника. Пример: <code>/zp group vip meta setsuffix  &amp;6[Легенда]</code></span><span class="en">Sets suffix / <b>right-side title</b> after player names. Example: <code>/zp group vip meta setsuffix  &amp;6[Legend]</code></span></td></tr>
+            <tr><td><code>/zp group &lt;группа&gt; meta clear</code></td><td><span class="ru">Сбрасывает префикс и суффикс группы.</span><span class="en">Clears group prefix and suffix.</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="ru">Команды игроков: <code>/zp user ...</code></h3>
+        <h3 class="en">User Commands: <code>/zp user ...</code></h3>
+        <table class="cmd-table">
+          <thead><tr><th style="width:45%"><span class="ru">Команда</span><span class="en">Command</span></th><th><span class="ru">Что делает и пример</span><span class="en">Description &amp; Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>/zp user &lt;ник&gt; info</code></td><td><span class="ru">Группы, эффективный префикс/суффикс, постоянные и временные права игрока.</span><span class="en">Shows groups, effective prefix/suffix, nodes, and temp grants.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; parent set &lt;группа&gt;</code></td><td><span class="ru">Заменяет все группы игрока на одну указанную (и сразу обновляет его команды и тег!). Пример: <code>/zp user Steve parent set admin</code></span><span class="en">Replaces player groups with one primary group and refreshes tags + command tree.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; parent add|remove &lt;группа&gt;</code></td><td><span class="ru">Добавляет или убирает дополнительную группу у игрока. Пример: <code>/zp user Steve parent add vip</code></span><span class="en">Adds or removes a group for a player.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; parent addtemp &lt;группа&gt; &lt;время&gt;</code></td><td><span class="ru">Выдаёт временную группу (<code>30s</code>, <code>10m</code>, <code>2h</code>, <code>7d</code>). Пример: <code>/zp user Steve parent addtemp vip 7d</code></span><span class="en">Grants a temporary group membership. Example: <code>/zp user Steve parent addtemp vip 7d</code></span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; perm set &lt;узел&gt; [true|false]</code></td><td><span class="ru">Личное право игроку. Пример: <code>/zp user Steve perm set zevvoryn.command.gamemode true</code></span><span class="en">Grants or denies a personal node to a player.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; perm unset &lt;узел&gt;</code></td><td><span class="ru">Удаляет личный узел у игрока.</span><span class="en">Removes a personal node from a player.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; perm settemp &lt;узел&gt; &lt;true|false&gt; &lt;время&gt;</code></td><td><span class="ru">Личное временное право. Пример: <code>/zp user Steve perm settemp zevvoryn.command.tp true 30m</code></span><span class="en">Temporary personal node. Example: <code>/zp user Steve perm settemp zevvoryn.command.tp true 30m</code></span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; meta setprefix &lt;текст&gt;</code></td><td><span class="ru">Личный префикс слева (перекрывает групповой). Пример: <code>/zp user Steve meta setprefix &amp;b[Босс] &amp;f</code></span><span class="en">Personal left prefix overriding group prefix.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; meta setsuffix &lt;текст&gt;</code></td><td><span class="ru">Личный <b>титул справа от ника</b> (в чате, TAB и над головой). Пример: <code>/zp user Steve meta setsuffix  &amp;e[Пилот]</code></span><span class="en">Personal <b>right-side title</b> (chat, TAB, overhead). Example: <code>/zp user Steve meta setsuffix  &amp;e[Pilot]</code></span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; meta setname &lt;текст&gt;</code></td><td><span class="ru">Визуальный ник в чате и TAB. Пример: <code>/zp user Steve meta setname &amp;eSuperSteve</code></span><span class="en">Custom display name in chat and TAB.</span></td></tr>
+            <tr><td><code>/zp user &lt;ник&gt; meta clear</code></td><td><span class="ru">Очищает личный префикс, суффикс/титул и displayname игрока (возвращает теги группы).</span><span class="en">Clears user prefix, suffix/title, and display name.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="titles">
+      <h2 class="ru">3. Титулы (слева, справа и над головой)</h2>
+      <h2 class="en">3. Titles (Prefix Left, Suffix Right, Overhead)</h2>
+      <p class="ru">В ZevvorynPerms один и тот же механизм отображается одновременно в <b>трёх местах</b>: в чате, в списке TAB (сортируется по убыванию <code>weight</code>) и над головой игрока.</p>
+      <p class="en">ZevvorynPerms renders tags consistently across <b>chat</b>, the <b>TAB list</b> (sorted by descending <code>weight</code>), and <b>overhead nametags</b>.</p>
+
+      <div class="preview-box">
+        <span class="mc-c">[Админ]</span> <span class="mc-f">xzz11222</span> <span class="mc-6">[Титул]</span><span class="mc-7">: всем привет!</span>
+      </div>
+
+      <pre><button class="copy-btn" data-copy>Копировать</button><code># Левый ранг (префикс) для группы vip с весом 50:
+/zp group vip create
+/zp group vip setweight 50
+/zp group vip meta setprefix &amp;a[VIP] &amp;f
+
+# Титул СПРАВА от ника для конкретного игрока:
+/zp user Steve meta setsuffix  &amp;6[Легенда]
+
+# Посмотреть итоговые теги:
+/zp user Steve info</code></pre>
+      <p class="ru">Цветовые коды работают через <code>&amp;</code>: <code>&amp;0</code>–<code>&amp;9</code>, <code>&amp;a</code>–<code>&amp;f</code>, форматирование <code>&amp;l</code> (жирный), <code>&amp;o</code> (курсив), <code>&amp;r</code> (сброс). Не забывайте пробел перед титулом справа (<code>setsuffix  &amp;6[...]</code>) и пробел после префикса (<code>setprefix &amp;c[...] &amp;f</code>).</p>
+      <p class="en">Standard <code>&amp;</code> color codes work (<code>&amp;0</code>–<code>&amp;f</code>, <code>&amp;l</code>, <code>&amp;o</code>, <code>&amp;r</code>). Remember trailing space in <code>setprefix</code> and leading space in <code>setsuffix</code>.</p>
+    </section>
+
+    <section class="section" id="placeholders">
+      <h2 class="ru">4. Плейсхолдеры (для кастомного TAB, чата и панели СПРАВА / Sidebar)</h2>
+      <h2 class="en">4. Placeholders (Custom TAB, Chat &amp; Right-Side Sidebar Scoreboard)</h2>
+
+      <div class="warn">
+        <span class="ru"><b>Важно для плагинов и кастомных панелей справа:</b> Zevvoryn поддерживает встроенный парсер плейсхолдеров (ZevvorynPerms + алиасы LuckPerms/PlaceholderAPI). Эти плейсхолдеры работают в <code>misc/tab.properties</code>, в команде проверки <code>/zp parse &lt;ник&gt; &lt;строка&gt;</code>, а также предназначены для сторонних/самописных плагинов (C++ / Java / Luau), которые рисуют <b>кастомный TAB</b> и <b>боковую панель справа (Scoreboard Sidebar — пакет 0x57 <code>DisplayObjective</code> slot 1, 0x5E <code>SetObjective</code>, 0x61 <code>SetScore</code>)</b>.</span>
+        <span class="en"><b>For custom TAB &amp; right-side Sidebar plugins:</b> Zevvoryn exposes built-in placeholders (ZevvorynPerms + LuckPerms/PAPI aliases) inside <code>misc/tab.properties</code>, <code>/zp parse &lt;player&gt; &lt;text&gt;</code>, and for custom/external plugins building custom TAB lists or <b>right-side Scoreboard Sidebars (0x57 DisplayObjective slot 1)</b>.</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th><span class="ru">Основной плейсхолдер</span><span class="en">Primary Placeholder</span></th>
+            <th><span class="ru">Короткий / LP алиас</span><span class="en">Short / LP Alias</span></th>
+            <th><span class="ru">Что возвращает</span><span class="en">Resolved Value</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>%zevvorynperms_prefix%</code></td><td><code>%zp_prefix%</code> · <code>%luckperms_prefix%</code></td><td><span class="ru">Эффективный префикс игрока (слева от ника, уже с <code>§</code>-цветами)</span><span class="en">Effective left prefix with <code>§</code> colors</span></td></tr>
+          <tr><td><code>%zevvorynperms_suffix%</code></td><td><code>%zp_suffix%</code> · <code>%luckperms_suffix%</code></td><td><span class="ru">Эффективный суффикс / <b>титул справа от ника</b></span><span class="en">Effective suffix / <b>right-side title</b></span></td></tr>
+          <tr><td><code>%zevvorynperms_title%</code></td><td><code>%zp_title%</code> · <code>%zevvorynperms_meta_title%</code> · <code>%luckperms_meta_title%</code></td><td><span class="ru">Титул игрока: возвращает <code>suffix</code>, а если суффикс пуст — <code>prefix</code></span><span class="en">Player title: returns <code>suffix</code> if set, otherwise <code>prefix</code></span></td></tr>
+          <tr><td><code>%zevvorynperms_displayname%</code></td><td><code>%zp_displayname%</code></td><td><span class="ru">Кастомный ник (<code>meta setname</code>) или обычный ник игрока</span><span class="en">Custom display name or username</span></td></tr>
+          <tr><td><code>%zevvorynperms_tag%</code></td><td><code>%zp_tag%</code></td><td><span class="ru">Готовая склейка <code>префикс + ник + суффикс</code></span><span class="en">Full formatted <code>prefix + displayname + suffix</code></span></td></tr>
+          <tr><td><code>%zevvorynperms_primary_group_name%</code></td><td><code>%zp_group%</code> · <code>%luckperms_primary_group_name%</code></td><td><span class="ru">Имя старшей группы (с наибольшим <code>weight</code>, например <code>admin</code>)</span><span class="en">Highest-weight group name (e.g. <code>admin</code>)</span></td></tr>
+          <tr><td><code>%zevvorynperms_primary_group_weight%</code></td><td><code>%zp_weight%</code> · <code>%luckperms_primary_group_weight%</code></td><td><span class="ru">Вес основной группы числом (например <code>100</code>)</span><span class="en">Primary group numeric weight (e.g. <code>100</code>)</span></td></tr>
+          <tr><td><code>%zevvorynperms_groups%</code></td><td><code>%zp_groups%</code> · <code>%luckperms_groups%</code></td><td><span class="ru">Список всех групп игрока через запятую</span><span class="en">Comma-separated list of player groups</span></td></tr>
+          <tr><td><code>%zevvorynperms_has_permission_&lt;узел&gt;%</code></td><td><code>%zp_has_&lt;узел&gt;%</code> · <code>%luckperms_has_permission_&lt;узел&gt;%</code></td><td><span class="ru"><code>true</code> или <code>false</code> для проверки любого узла</span><span class="en"><code>true</code> or <code>false</code> for any permission node</span></td></tr>
+          <tr><td><code>%zevvorynperms_in_group_&lt;группа&gt;%</code></td><td><code>%zp_ingroup_&lt;группа&gt;%</code> · <code>%luckperms_in_group_&lt;группа&gt;%</code></td><td><span class="ru"><code>true</code> или <code>false</code>, состоит ли в группе (учитывает наследование)</span><span class="en"><code>true</code> or <code>false</code> including inherited parents</span></td></tr>
+          <tr><td><code>%player_name%</code> · <code>%player_displayname%</code> · <code>%player_ping%</code></td><td><code>%server_online%</code> · <code>%server_max_players%</code> · <code>%server_tps%</code></td><td><span class="ru">Живые метрики игрока и сервера для TAB-листа и правой панели</span><span class="en">Live player &amp; server placeholders for TAB and right sidebar</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid">
+        <div class="card">
+          <h3 class="ru">Пример для правой панели (Sidebar) в конфиге плагина</h3>
+          <h3 class="en">Right-Side Sidebar Config Example</h3>
+          <pre><button class="copy-btn" data-copy>Копировать</button><code>title: "&amp;b&amp;lZEVVORYN"
+lines:
+  - "&amp;7Игрок: &amp;f%player_name%"
+  - "&amp;7Ранг: %zp_prefix%"
+  - "&amp;7Группа: &amp;a%zp_group%"
+  - "&amp;7Титул: %zp_title%"
+  - "&amp;7Пинг: &amp;e%player_ping% ms"
+  - "&amp;7Онлайн: &amp;b%server_online%&amp;7/&amp;f%server_max_players%"
+  - "&amp;7TPS: &amp;a%server_tps%"</code></pre>
+        </div>
+
+        <div class="card">
+          <h3 class="ru">Превью справа на экране + проверка в игре</h3>
+          <h3 class="en">In-Game Sidebar Preview</h3>
+          <div class="sidebar-demo">
+            <div class="title">ZEVVORYN</div>
+            <div class="row"><span>Игрок: <span class="mc-f">xzz11222</span></span><span class="score">7</span></div>
+            <div class="row"><span>Ранг: <span class="mc-c">[Админ]</span></span><span class="score">6</span></div>
+            <div class="row"><span>Группа: <span class="mc-a">admin</span></span><span class="score">5</span></div>
+            <div class="row"><span>Титул: <span class="mc-6">[Легенда]</span></span><span class="score">4</span></div>
+            <div class="row"><span>Пинг: <span class="mc-e">12 ms</span></span><span class="score">3</span></div>
+            <div class="row"><span>Онлайн: <span class="mc-b">2</span>/20</span><span class="score">2</span></div>
+            <div class="row"><span>TPS: <span class="mc-a">20.0</span></span><span class="score">1</span></div>
+          </div>
+          <pre style="margin-top:12px"><button class="copy-btn" data-copy>Копировать</button><code>/zp parse xzz11222 %zp_prefix%%player_name% %zp_title% | TPS:%server_tps%</code></pre>
+        </div>
+      </div>
+
+      <h3 class="ru">Готовый <code>misc/tab.properties</code> с плейсхолдерами</h3>
+      <h3 class="en">Sample <code>misc/tab.properties</code> with Placeholders</h3>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code># misc/tab.properties
+server-name=&amp;bZevvoryn &amp;7| &amp;fРанг: %zp_prefix%&amp;7(%zp_group%)
+show-online=true
+extra-lines=&amp;7Ваш титул: %zp_title% | Пинг: &amp;a%player_ping%мс | TPS: &amp;b%server_tps%</code></pre>
+    </section>
+
+    <section class="section" id="web">
+      <h2 class="ru">5. Встроенный веб-редактор прав</h2>
+      <h2 class="en">5. Built-in Web Editor</h2>
+      <ol class="ru">
+        <li>Введите в чат или консоль <code>/zp start</code> — сервер поднимет локальный редактор и выдаст <b>кликабельную ссылку</b> с токеном.</li>
+        <li>Нажмите на ссылку в чате (или откройте адрес в браузере), создайте группы, веса, префиксы, титулы (<code>suffix</code>) и узлы прав.</li>
+        <li>В браузере нажмите <b>Save / Apply</b> — вы получите короткий код (например <code>/zp load G269FAZL</code>).</li>
+        <li>Выполните <code>/zp load &lt;код&gt;</code> на сервере — изменения запишутся в <code>misc/permissions.conf</code> и моментально применятся ко всем игрокам!</li>
+      </ol>
+      <ol class="en">
+        <li>Run <code>/zp start</code> in chat or console — the server opens a local web editor URL (clickable in Minecraft chat).</li>
+        <li>Edit groups, weights, prefixes, suffixes (right titles), and nodes in your browser.</li>
+        <li>Click Apply to generate a snapshot code, then run <code>/zp load &lt;code&gt;</code> in-game or console.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="config">
+      <h2 class="ru">6. Настройка <code>misc/misc.settings</code> и ручной формат <code>misc/permissions.conf</code></h2>
+      <h2 class="en">6. <code>misc/misc.settings</code> &amp; Manual <code>misc/permissions.conf</code> Format</h2>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code>#### ZevvorynPerms: права, группы и теги (/zp, misc/permissions.conf) ####
+# enable-permissions-system=false — полностью отключает /zp, /zevperms, проверку узлов и права групп
+# enable-chat-prefixes=false — отключает префиксы/суффиксы в чате, TAB и над головой (права при этом работают)
+enable-permissions-system=true
+enable-chat-prefixes=true
+permissions-file=misc/permissions.conf</code></pre>
+      <p class="ru">После правки <code>misc/misc.settings</code> выполните <code>/reload</code> — если <code>enable-chat-prefixes=false</code> или <code>enable-permissions-system=false</code>, теги сразу убираются у всех игроков в реальном времени.</p>
+      <p class="en">Run <code>/reload</code> after editing <code>misc/misc.settings</code> — disabling either toggle immediately strips live tags/commands without restart.</p>
+    </section>
+
+    <footer>
+      <span><a href="/Zevvoryn/help/1">→ /help/1 · <span class="ru">Установка и конфиги</span><span class="en">Setup &amp; Configs</span></a></span>
+      <span><a href="/Zevvoryn/help/2">→ /help/2 · <span class="ru">Команды &amp; MiniEdit</span><span class="en">Commands &amp; MiniEdit</span></a></span>
+      <span><a href="/Zevvoryn/help/other">→ /help/other · <span class="ru">Плагины, плащи, FAQ</span><span class="en">Plugins, Capes &amp; FAQ</span></a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pre = btn.parentElement;
+        const code = pre.querySelector('code')?.innerText || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = root.dataset.lang === 'en' ? 'Copied!' : 'Скопировано!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        } catch {}
+      });
+    });
+    const search = document.getElementById('cmdSearch');
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      document.querySelectorAll('#cmdGroups tbody tr').forEach((tr) => {
+        tr.style.display = !q || tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

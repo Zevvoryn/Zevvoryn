@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>/help/other — Плагины, плащи, геймплей и FAQ | Zevvoryn</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">/help/other · Plugins &amp; FAQ</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/Zevvoryn/help/">Help</a>
+        <a href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a href="/Zevvoryn/help/1">1 · <span class="ru">Старт</span><span class="en">Start</span></a>
+        <a href="/Zevvoryn/help/2">2 · <span class="ru">Админ &amp; MiniEdit</span><span class="en">Admin &amp; MiniEdit</span></a>
+        <a class="active" href="/Zevvoryn/help/other"><span class="ru">Другое</span><span class="en">Other</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">Дополнительно — Плагины, плащи, геймплей и FAQ</h1>
+      <h1 class="en">Other Features — Plugins, Capes, Gameplay &amp; FAQ</h1>
+      <p class="ru">Руководство по подключаемым плагинам (C++, Luau, Java/JVM), интеграции прав/плейсхолдеров, кастомному TAB и правому Scoreboard, системе плащей <code>/cape</code>, Discord RCON-панели и частым вопросам.</p>
+      <p class="en">Guide to plugin runtimes (C++, Luau, Java/JVM), placeholder &amp; scoreboard integration, <code>/cape</code> cosmetics, Discord RCON panel, and troubleshooting.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">1. Три рантайма плагинов (C++, Luau, Java/JVM)</h2>
+      <h2 class="en">1. Three Plugin Runtimes (C++, Luau, Java/JVM)</h2>
+      <p class="ru">Положите плагин в папку соответствующего рантайма рядом с сервером:</p>
+      <p class="en">Place plugins under their runtime folder next to the server binary:</p>
+      <ul>
+        <li><code>plugins/cpp/&lt;id&gt;/</code> — нативные <code>.dll</code> (Windows) или <code>.so</code> (Linux) + <code>plugin.json</code> (ABI v1, точка входа <code>zevvoryn_plugin_init</code>).</li>
+        <li><code>plugins/luau/&lt;id&gt;/</code> — быстрые песочные скрипты на Luau.</li>
+        <li><code>plugins/jvm/&lt;id&gt;/</code> — Java-плагины под встроенный совместимый слой Bukkit API.</li>
+      </ul>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code># Включить плагины в settings.properties:
+enable-plugins=true
+enable-cpp-plugins=true
+enable-luau-plugins=true
+enable-jvm-plugins=true
+
+# Проверить статус в игре или консоли:
+/plugins    # или /pl</code></pre>
+      <div class="note">
+        <span class="ru"><b>Как плагинам отображать ранги и титулы справа (Scoreboard / TAB):</b> Ядро использует пакеты протокола 1.21.1 <code>DisplayObjective (0x57, slot=1 для правой панели)</code>, <code>SetObjective (0x5E)</code>, <code>SetScore (0x61)</code> и <code>TabList (0x6D)</code>. Используйте <a href="/Zevvoryn/help/ZevvorynPerms#placeholders">таблицу плейсхолдеров ZevvorynPerms</a> (<code>%zp_prefix%</code>, <code>%zp_suffix%</code>, <code>%zp_title%</code>, <code>%zp_group%</code>).</span>
+        <span class="en"><b>Custom TAB &amp; Right Sidebar Scoreboard:</b> Zevvoryn implements 1.21.1 <code>DisplayObjective (0x57, slot=1)</code>, <code>SetObjective (0x5E)</code>, <code>SetScore (0x61)</code>, and <code>TabList (0x6D)</code>. See <a href="/Zevvoryn/help/ZevvorynPerms#placeholders">ZevvorynPerms placeholders</a> (<code>%zp_prefix%</code>, <code>%zp_suffix%</code>, <code>%zp_title%</code>, <code>%zp_group%</code>).</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">2. Плащи, скины, элитры и модовые клиенты</h2>
+      <h2 class="en">2. Capes, Skins, Elytra &amp; Modded Clients</h2>
+      <ul class="ru">
+        <li><b>Плащи и скины (в offline/pirate режиме):</b> <code>/capes</code> или <code>/cape &lt;id|off&gt;</code> — кликабельный выбор встроенных плащей в чате; <code>/skin &lt;ник&gt;</code> — смена скина.</li>
+        <li><b>Элитры и фейерверки:</b> сервер отправляет корректный <code>DATA_ATTACHED_TO_TARGET</code> и привязывает фейерверк к игроку в воздухе на время полёта с автоматическим взрывом через ~1.1с.</li>
+        <li><b>Клиент с модами:</b> при попытке взять в креативе модовый блок/предмет, о котором сервер не знает, сервер не кикает игрока с ошибкой, а аккуратно игнорирует неизвестный ID и синхронизирует инвентарь.</li>
+      </ul>
+      <ul class="en">
+        <li><b>Capes &amp; Skins (offline mode):</b> <code>/capes</code> / <code>/cape &lt;id|off&gt;</code> and <code>/skin &lt;name&gt;</code>.</li>
+        <li><b>Elytra Firework Boost:</b> Proper 1.21.1 attached entity metadata &amp; burst cleanup.</li>
+        <li><b>Modded Clients in Creative:</b> Taking unknown modded items in Creative gracefully resyncs inventory instead of disconnecting the player.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">3. Discord-бот и веб-панель (<code>DiscrordBotRcon</code>)</h2>
+      <h2 class="en">3. Discord Bot &amp; Web Control Panel</h2>
+      <p class="ru">Включается через <code>enable-rcon=true</code> и пароль <code>rcon.password</code> в <code>settings.properties</code>. Требует Node.js и <code>npm install</code> в каталоге <code>DiscrordBotRcon</code>. По умолчанию панель доступна на <code>http://127.0.0.1:3000</code>.</p>
+      <p class="en">Connects via RCON (<code>enable-rcon=true</code> + <code>rcon.password</code>). Requires Node.js + <code>npm install</code> in <code>DiscrordBotRcon</code>. Default UI port: <code>http://127.0.0.1:3000</code>.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">4. Частые вопросы (FAQ)</h2>
+      <h2 class="en">4. Troubleshooting FAQ</h2>
+      <table>
+        <thead><tr><th><span class="ru">Проблема</span><span class="en">Issue</span></th><th><span class="ru">Решение</span><span class="en">Fix</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="ru">Выдал <code>admin</code> через <code>/zp</code>, но в подсказках не видно команд</span><span class="en">Granted <code>admin</code>, commands didn't show in Tab</span></td><td><span class="ru">На актуальной сборке дерево команд, OP-уровень (<code>F3+F4</code>) и теги пересылаются автоматически сразу после <code>/zp user|group|load|reload</code>. Проверьте, что у группы есть узел <code>*</code> или <code>zevvoryn.command.*</code>.</span><span class="en">Current builds resend the live command tree and OP event immediately after <code>/zp</code> / <code>/op</code> / <code>/reload</code>. Ensure the group has <code>*</code> or <code>zevvoryn.command.*</code>.</span></td></tr>
+          <tr><td><span class="ru">Не видны префиксы в чате и TAB</span><span class="en">No prefixes in chat or TAB</span></td><td><span class="ru">Проверьте <code>misc/misc.settings</code>: оба флага <code>enable-permissions-system=true</code> и <code>enable-chat-prefixes=true</code> должны быть включены, затем выполните <code>/reload</code>.</span><span class="en">Verify <code>enable-permissions-system=true</code> &amp; <code>enable-chat-prefixes=true</code> in <code>misc/misc.settings</code>, then run <code>/reload</code>.</span></td></tr>
+          <tr><td><span class="ru">Ссылка из <code>/zp start</code> не открывается</span><span class="en"><code>/zp start</code> URL doesn't click</span></td><td><span class="ru">В настройках клиента Minecraft включите: <i>Настройки → Настройки чата → Ссылки: Вкл</i>. Также можно скопировать адрес прямо из консоли сервера.</span><span class="en">Enable <i>Options → Chat Settings → Web Links: ON</i> in Minecraft, or copy the URL directly from server console.</span></td></tr>
+          <tr><td><span class="ru">Кракозябры после правки в Блокноте</span><span class="en">Garbled Cyrillic after Notepad edit</span></td><td><span class="ru">Сохраняйте конфиги в <b>UTF-8 (без BOM)</b>. Для <code>misc/tab.properties</code> также поддерживается авто-конвертация из CP1251.</span><span class="en">Save config files as <b>UTF-8</b>.</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span><a href="/Zevvoryn/help/2">← /help/2 · <span class="ru">Команды и MiniEdit</span><span class="en">Commands &amp; MiniEdit</span></a></span>
+      <span><a href="/Zevvoryn/help/ZevvorynPerms">→ ZevvorynPerms (/zp)</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement.querySelector('code')?.innerText || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = root.dataset.lang === 'en' ? 'Copied!' : 'Скопировано!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>

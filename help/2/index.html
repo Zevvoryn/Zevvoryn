@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гайд 2: Команды, MiniEdit, миры и 2FA | Zevvoryn</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">/help/2 · Admin &amp; MiniEdit</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/Zevvoryn/help/">Help</a>
+        <a href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a href="/Zevvoryn/help/1">1 · <span class="ru">Старт</span><span class="en">Start</span></a>
+        <a class="active" href="/Zevvoryn/help/2">2 · <span class="ru">Админ &amp; MiniEdit</span><span class="en">Admin &amp; MiniEdit</span></a>
+        <a href="/Zevvoryn/help/other"><span class="ru">Другое</span><span class="en">Other</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">Инструкция #2 — Команды сервера, MiniEdit, миры Anvil и 2FA</h1>
+      <h1 class="en">Guide #2 — Admin Commands, MiniEdit, Anvil Worlds &amp; 2FA</h1>
+      <p class="ru">Шпаргалка по управлению сервером: ванильные команды, быстрый строительный редактор MiniEdit, загрузка/сохранение миров Minecraft 1.21.1 и система входа <code>/login</code>, <code>/register</code>, <code>/auth 2fa</code>.</p>
+      <p class="en">Server management reference: vanilla commands, built-in MiniEdit region editor, Anvil world import/saving, and authentication / 2FA commands.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">1. Полезные команды администрирования</h2>
+      <h2 class="en">1. Essential Server Commands</h2>
+      <table>
+        <thead><tr><th><span class="ru">Команда</span><span class="en">Command</span></th><th><span class="ru">Узел ZevvorynPerms</span><span class="en">ZevvorynPerms Node</span></th><th><span class="ru">Описание</span><span class="en">Description</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>/op &lt;ник&gt; [1-4]</code> · <code>/deop &lt;ник&gt;</code></td><td><code>zevvoryn.command.op</code></td><td><span class="ru">Выдать/снять ванильного оператора и сразу обновить дерево команд.</span><span class="en">Grant/revoke OP level and update live command tree.</span></td></tr>
+          <tr><td><code>/gamemode &lt;s|c|a|sp&gt; [ник]</code> · <code>/gm0..gm3</code></td><td><code>zevvoryn.command.gamemode</code></td><td><span class="ru">Смена режима игры (также открывает <code>F3+F4</code> в клиенте!).</span><span class="en">Switch gamemode (also enables client <code>F3+F4</code> switcher).</span></td></tr>
+          <tr><td><code>/tp &lt;ник|x y z&gt;</code> · <code>/spawn</code> · <code>/setworldspawn</code></td><td><code>zevvoryn.command.tp</code></td><td><span class="ru">Телепортация по игрокам, координатам и спавн.</span><span class="en">Teleportation and spawn management.</span></td></tr>
+          <tr><td><code>/nether</code> · <code>/end</code> · <code>/overworld</code></td><td><code>zevvoryn.command.nether</code></td><td><span class="ru">Быстрый переход между измерениями.</span><span class="en">Quick dimension switching.</span></td></tr>
+          <tr><td><code>/time set day|night|&lt;число&gt;</code> · <code>/weather clear|rain|thunder</code></td><td><code>zevvoryn.command.time</code></td><td><span class="ru">Управление временем и погодой.</span><span class="en">Control time and weather.</span></td></tr>
+          <tr><td><code>/setblock</code> · <code>/summon</code> · <code>/killall</code></td><td><code>zevvoryn.command.setblock</code></td><td><span class="ru">Установка блоков, призыв сущностей, очистка мобов.</span><span class="en">Place blocks, summon entities, clear mobs.</span></td></tr>
+          <tr><td><code>/tps</code></td><td><code>zevvoryn.command.tps</code></td><td><span class="ru">Включает/выключает BossBar с текущим TPS и MSPT сверху экрана.</span><span class="en">Toggles live TPS/MSPT bossbar overlay.</span></td></tr>
+          <tr><td><code>/save-all</code> · <code>/reload</code> · <code>/stop</code></td><td><code>zevvoryn.command.reload</code></td><td><span class="ru">Сохранить мир в Anvil (<code>world/region</code>), мягко перезагрузить конфиги/плагины, остановить сервер.</span><span class="en">Save world to Anvil, soft-reload configs/plugins, cleanly stop server.</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">2. Встроенный редактор MiniEdit (без плагинов)</h2>
+      <h2 class="en">2. Built-in MiniEdit Cuboid Editor</h2>
+      <p class="ru">Требует OP или узел <code>zevvoryn.miniedit.use</code> и <code>enable-miniedit=true</code> в настройках.</p>
+      <p class="en">Requires OP or node <code>zevvoryn.miniedit.use</code> and <code>enable-miniedit=true</code>.</p>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code>//wand                # Выдать топор выделения (ЛКМ = pos1, ПКМ = pos2)
+//pos1  | //pos2      # Задать углы по текущей позиции игрока
+//set stone           # Заполнить выделение блоком (можно 50%stone,50%cobblestone)
+//replace air glass   # Заменить только воздух на стекло
+//walls stone_bricks  # Построить стены по периметру
+//copy                # Скопировать выделение в буфер
+//paste               # Вставить относительно позиции игрока
+//undo  | //redo      # Отменить или вернуть последнюю операцию</code></pre>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">3. Миры Anvil и бэкапы</h2>
+      <h2 class="en">3. Anvil Worlds &amp; Backups</h2>
+      <ul class="ru">
+        <li>Zevvoryn читает и сохраняет стандартный формат ванильного <b>Minecraft Java 1.21.1</b> (<code>world/level.dat</code>, <code>world/region/r.*.*.mca</code>, Незер <code>DIM-1</code>, Энд <code>DIM1</code>, сундуки, таблички, сущности, игроки).</li>
+        <li>Перед тестом сборок или обновлением копируйте всю папку <code>world/</code>.</li>
+        <li>Для безопасной остановки всегда используйте команду <code>stop</code> (а не крестик окна, хотя экстренное сохранение при закрытии окна тоже встроено).</li>
+      </ul>
+      <ul class="en">
+        <li>Zevvoryn loads and saves standard Minecraft Java 1.21.1 Anvil worlds (Overworld, Nether <code>DIM-1</code>, End <code>DIM1</code>, containers, signs, entities, players).</li>
+        <li>Always stop cleanly with <code>stop</code> (crash/close guard also triggers an emergency save).</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">4. Авторизация и 2FA</h2>
+      <h2 class="en">4. Authentication &amp; 2FA</h2>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code>/register &lt;пароль&gt;              # Первая регистрация на сервере
+/login &lt;пароль&gt;                 # Вход в аккаунт
+/auth 2fa setup                 # Генерация TOTP-ключа для Google Authenticator / Aegis
+/auth 2fa confirm &lt;6_цифр&gt;      # Подтверждение 2FA
+/z auth reload                  # Админ-команда (узел zevvoryn.auth.admin)</code></pre>
+    </section>
+
+    <footer>
+      <span><a href="/Zevvoryn/help/1">← /help/1 · <span class="ru">Старт и конфиги</span><span class="en">Start &amp; Configs</span></a></span>
+      <span><a href="/Zevvoryn/help/other">→ /help/other · <span class="ru">Плагины, плащи, FAQ</span><span class="en">Plugins, Capes &amp; FAQ</span></a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement.querySelector('code')?.innerText || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = root.dataset.lang === 'en' ? 'Copied!' : 'Скопировано!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>
