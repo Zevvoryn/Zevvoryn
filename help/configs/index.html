@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Справочник конфигов: misc.settings, settings.properties, tab | Zevvoryn</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">/help/configs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/Zevvoryn/help/">Help</a>
+        <a href="/Zevvoryn/help/commands"><span class="ru">Команды и права</span><span class="en">Commands &amp; Perms</span></a>
+        <a href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a class="active" href="/Zevvoryn/help/configs"><span class="ru">Конфиги</span><span class="en">Configs</span></a>
+        <a href="/Zevvoryn/help/1">1 · <span class="ru">Старт</span><span class="en">Start</span></a>
+        <a href="/Zevvoryn/help/2">2 · <span class="ru">Миры &amp; 2FA</span><span class="en">Worlds &amp; 2FA</span></a>
+        <a href="/Zevvoryn/help/other"><span class="ru">Плагины</span><span class="en">Plugins</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">Справочник конфигураций сервера</h1>
+      <h1 class="en">Server Configuration Reference</h1>
+      <p class="ru">Все ключевые параметры файлов <code>misc/misc.settings</code>, <code>settings.properties</code>, <code>misc/tab.properties</code> и <code>misc/permissions.conf</code> с комментариями, значениями по умолчанию и советами по перезагрузке.</p>
+      <p class="en">Key reference for <code>misc/misc.settings</code>, <code>settings.properties</code>, <code>misc/tab.properties</code>, and <code>misc/permissions.conf</code>.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">1. Файл <code>misc/misc.settings</code></h2>
+      <h2 class="en">1. <code>misc/misc.settings</code></h2>
+      <table>
+        <thead><tr><th><span class="ru">Параметр</span><span class="en">Key</span></th><th><span class="ru">По умолчанию</span><span class="en">Default</span></th><th><span class="ru">Что контролирует</span><span class="en">Effect</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>enable-permissions-system</code></td><td><code>true</code></td><td><span class="ru">Включает/полностью выключает систему прав <code>/zp</code>, <code>/zevperms</code>, проверку узлов и права групп.</span><span class="en">Enables or disables ZevvorynPerms entirely.</span></td></tr>
+          <tr><td><code>enable-chat-prefixes</code></td><td><code>true</code></td><td><span class="ru">Включает/отключает отображение префиксов и суффиксов в чате, TAB, над головой и в <code>/me</code>. При <code>false</code> права продолжают работать без тегов.</span><span class="en">Toggles visible prefixes/suffixes while keeping permission checks active.</span></td></tr>
+          <tr><td><code>enable-tab-header-footer</code></td><td><code>true</code></td><td><span class="ru">Разрешает отправку шапки/подвала TAB-листа из <code>misc/tab.properties</code>.</span><span class="en">Enables TAB header/footer from <code>misc/tab.properties</code>.</span></td></tr>
+          <tr><td><code>enable-spawn-commands</code></td><td><code>true</code></td><td><span class="ru">Включает команды <code>/spawn</code> и <code>/setspawn</code>.</span><span class="en">Enables <code>/spawn</code> and <code>/setspawn</code>.</span></td></tr>
+          <tr><td><code>enable-mini-edit</code></td><td><code>true</code></td><td><span class="ru">Включает редактор регионов MiniEdit (<code>//wand</code>, <code>//set</code> и др.).</span><span class="en">Enables MiniEdit cuboid tools.</span></td></tr>
+          <tr><td><code>miniedit-permission-node</code></td><td><code>zevvoryn.miniedit.use</code></td><td><span class="ru">Узел права, который требуется не-оператору для работы с MiniEdit.</span><span class="en">Permission node checked for MiniEdit usage.</span></td></tr>
+          <tr><td><code>enable-secret-command</code></td><td><code>true</code></td><td><span class="ru">Включает команду <code>/zv</code>.</span><span class="en">Enables the <code>/zv</code> easter egg command.</span></td></tr>
+          <tr><td><code>enable-easter-eggs</code></td><td><code>true</code></td><td><span class="ru">Включает сообщения-пасхалки ниже Y=-1000 и выше Y=1024.</span><span class="en">Enables void/sky Easter-egg messages.</span></td></tr>
+          <tr><td><code>show-player-join-message</code> / <code>quit</code> / <code>death</code> / <code>advancement</code></td><td><code>false / true</code></td><td><span class="ru">Управляет системными объявлениями в чат о входе, выходе, смерти и ачивках.</span><span class="en">Controls broadcast messages for join/quit/death/advancements.</span></td></tr>
+          <tr><td><code>enable-login-authentication</code></td><td><code>false</code></td><td><span class="ru">Включает регистрацию/логин (<code>/register</code>, <code>/login</code>) в offline-mode.</span><span class="en">Enables password login/register for offline-mode players.</span></td></tr>
+          <tr><td><code>require-telegram-two-factor</code> / <code>telegram-bot-token</code></td><td><code>false</code></td><td><span class="ru">Обязательная 2FA через Telegram-бота после ввода пароля.</span><span class="en">Requires Telegram 2FA verification after password login.</span></td></tr>
+          <tr><td><code>auth-admin-permission-node</code></td><td><code>zevvoryn.admin.permission</code></td><td><span class="ru">Узел права для <code>/z auth ...</code>, <code>/z permission ...</code> и администрирования авторизации.</span><span class="en">Admin permission node for <code>/z auth</code> and <code>/z permission</code>.</span></td></tr>
+          <tr><td><code>login-permission-node</code> / <code>register-permission-node</code> / <code>two-factor-permission-node</code></td><td><code>zevvoryn.login</code> / <code>.register</code> / <code>.2fa</code></td><td><span class="ru">Названия узлов прав для команд входа, регистрации и 2FA.</span><span class="en">Node names checked for login, register, and 2FA commands.</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="ru">2. Файл <code>misc/permissions.conf</code> (ручной формат)</h2>
+      <h2 class="en">2. Manual <code>misc/permissions.conf</code> Format</h2>
+      <pre><button class="copy-btn" data-copy>Копировать</button><code># Группа admin (вес 100, красный префикс, все права '*')
+@group.admin.weight=100
+@group.admin.prefix=&amp;c[Админ] &amp;f
+@group.admin.parents=default
+@group.admin.nodes=*
+
+# Группа default (вес 0, серый префикс игрока)
+@group.default.weight=0
+@group.default.prefix=&amp;7[Игрок] &amp;f
+
+# Игрок с личным титулом справа от ника и группой admin
+@user.xzz11222.groups=default,admin
+@user.xzz11222.suffix= &amp;6[Владелец]</code></pre>
+      <p class="ru">После ручной правки выполните <code>/zp reload</code> в игре или консоли — файл перечитается без перезапуска сервера.</p>
+      <p class="en">Run <code>/zp reload</code> after manual edits to apply immediately without restarting.</p>
+    </section>
+
+    <footer>
+      <span><a href="/Zevvoryn/help/commands">← <span class="ru">Все команды и права</span><span class="en">All Commands &amp; Perms</span></a></span>
+      <span><a href="/Zevvoryn/help/ZevvorynPerms">→ ZevvorynPerms (/zp)</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement.querySelector('code')?.innerText || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = root.dataset.lang === 'en' ? 'Copied!' : 'Скопировано!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        } catch {}
+      });
+    });
+  </script>
+  <script src="/Zevvoryn/help/assets/theme.js"></script>
+</body>
+</html>

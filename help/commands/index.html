@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Все команды и их права | Zevvoryn Docs</title>
+  <link rel="stylesheet" href="/Zevvoryn/help/assets/help.css">
+  <style>
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filter-btn {
+      background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .filter-btn:hover { color: var(--text); background: var(--bg-hover); }
+    .filter-btn.active { color: var(--text); border-color: var(--link); background: var(--bg); font-weight: 600; }
+    .lvl { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); white-space: nowrap; }
+    .lvl-0 { color: #3fb950; }
+    .lvl-2 { color: #58a6ff; }
+    .lvl-3 { color: #d29922; }
+    .lvl-4 { color: #f85149; }
+    .perm-copy { cursor: pointer; }
+    .perm-copy:hover { border: 1px solid var(--link); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/Zevvoryn/">
+        <span>Zevvoryn</span>
+        <span class="brand-badge">/help/commands</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/Zevvoryn/help/">Help</a>
+        <a class="active" href="/Zevvoryn/help/commands"><span class="ru">Команды и права</span><span class="en">Commands &amp; Perms</span></a>
+        <a href="/Zevvoryn/help/ZevvorynPerms">ZevvorynPerms</a>
+        <a href="/Zevvoryn/help/configs"><span class="ru">Конфиги</span><span class="en">Configs</span></a>
+        <a href="/Zevvoryn/help/1">1 · <span class="ru">Старт</span><span class="en">Start</span></a>
+        <a href="/Zevvoryn/help/2">2 · <span class="ru">Миры &amp; 2FA</span><span class="en">Worlds &amp; 2FA</span></a>
+        <a href="/Zevvoryn/help/other"><span class="ru">Плагины</span><span class="en">Plugins</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="ru">Все команды сервера Zevvoryn и их права</h1>
+      <h1 class="en">All Zevvoryn Commands &amp; Permission Nodes</h1>
+      <p class="ru">Полный актуальный список команд ядра, уровней оператора (OP) и точных узлов прав ZevvorynPerms. Нажмите на любой узел права, чтобы скопировать его в буфер.</p>
+      <p class="en">Complete list of built-in server commands, required operator levels, and exact ZevvorynPerms permission nodes. Click any node to copy it.</p>
+    </section>
+
+    <div class="note">
+      <span class="ru"><b>Как выдавать права через ZevvorynPerms:</b> сервер проверяет <code>zevvoryn.command.&lt;команда&gt;</code> и ванильный алиас <code>minecraft.command.&lt;команда&gt;</code>. Чтобы выдать все команды разом — используйте <code>zevvoryn.command.*</code> или полный доступ <code>*</code>. Изменения сразу обновляют дерево команд и <code>F3+F4</code> у онлайн-игроков.</span>
+      <span class="en"><b>Granting command access:</b> Zevvoryn checks <code>zevvoryn.command.&lt;cmd&gt;</code> and <code>minecraft.command.&lt;cmd&gt;</code>. Grant <code>zevvoryn.command.*</code> for all commands or <code>*</code> for full wildcard access. Live command tree and <code>F3+F4</code> update immediately.</span>
+    </div>
+
+    <section class="section">
+      <input class="search-bar" id="searchInput" type="search" placeholder="Поиск команды, алиаса или узла (tp, miniedit, save-all, zp, ban)..." />
+      <div class="filter-row" id="filters">
+        <button class="filter-btn active" data-cat="all" type="button"><span class="ru">Все</span><span class="en">All</span></button>
+        <button class="filter-btn" data-cat="player" type="button"><span class="ru">Игроки (OP 0)</span><span class="en">Players (OP 0)</span></button>
+        <button class="filter-btn" data-cat="world" type="button"><span class="ru">Мир и читы (OP 2)</span><span class="en">World &amp; Cheats (OP 2)</span></button>
+        <button class="filter-btn" data-cat="mod" type="button"><span class="ru">Модерация (OP 3)</span><span class="en">Moderation (OP 3)</span></button>
+        <button class="filter-btn" data-cat="server" type="button"><span class="ru">Сервер (OP 4)</span><span class="en">Server (OP 4)</span></button>
+        <button class="filter-btn" data-cat="miniedit" type="button">MiniEdit</button>
+        <button class="filter-btn" data-cat="auth" type="button"><span class="ru">Авторизация / ZP / Плагины</span><span class="en">Auth / ZP / Plugins</span></button>
+      </div>
+
+      <table id="cmdTable">
+        <thead>
+          <tr>
+            <th><span class="ru">Команда и синтаксис</span><span class="en">Command &amp; Syntax</span></th>
+            <th>OP</th>
+            <th><span class="ru">Узел права (клик — копировать)</span><span class="en">Permission Node (click to copy)</span></th>
+            <th><span class="ru">Описание</span><span class="en">Description</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- OP 0 / Players -->
+          <tr data-cat="player"><td><code>/help [страница|команда]</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.help</code></td><td><span class="ru">Справка по доступным командам сервера</span><span class="en">Lists available commands</span></td></tr>
+          <tr data-cat="player"><td><code>/list</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.list</code></td><td><span class="ru">Показывает список игроков онлайн</span><span class="en">Shows online players</span></td></tr>
+          <tr data-cat="player"><td><code>/msg &lt;ник&gt; &lt;текст&gt;</code> · <code>/tell</code> · <code>/w</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.msg</code></td><td><span class="ru">Личное сообщение игроку</span><span class="en">Private message to a player</span></td></tr>
+          <tr data-cat="player"><td><code>/me &lt;действие&gt;</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.me</code></td><td><span class="ru">Сообщение от третьего лица в чат (учитывает префикс/суффикс)</span><span class="en">Emote broadcast in chat (with player tag)</span></td></tr>
+          <tr data-cat="player"><td><code>/spawn</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.spawn</code></td><td><span class="ru">Телепорт на точку спавна (требует <code>enable-spawn-commands=true</code>)</span><span class="en">Teleport to world spawn (when <code>enable-spawn-commands=true</code>)</span></td></tr>
+          <tr data-cat="player"><td><code>/skin &lt;ник|reset&gt;</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.skin</code></td><td><span class="ru">Смена скина в offline-режиме</span><span class="en">Changes player skin in offline mode</span></td></tr>
+          <tr data-cat="player"><td><code>/cape &lt;id|off&gt;</code> · <code>/capes</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.cape</code></td><td><span class="ru">Выбор встроенного плаща из чата в offline-режиме</span><span class="en">Select built-in cape in offline mode</span></td></tr>
+          <tr data-cat="player"><td><code>/commands</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.commands</code></td><td><span class="ru">Список зарегистрированных команд ядра и плагинов</span><span class="en">Lists registered core and plugin commands</span></td></tr>
+          <tr data-cat="player"><td><code>/pl</code> · <code>/plugins</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.plugins</code></td><td><span class="ru">Показывает загруженные плагины (C++, Luau, Java/JVM)</span><span class="en">Lists loaded plugins and statuses</span></td></tr>
+          <tr data-cat="player"><td><code>/zv</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.command.zv</code></td><td><span class="ru">Секретная команда-пасхалка (если <code>enable-secret-command=true</code>)</span><span class="en">Easter-egg command when <code>enable-secret-command=true</code></span></td></tr>
+
+          <!-- OP 2 / World & Cheats -->
+          <tr data-cat="world"><td><code>/gamemode &lt;survival|creative|adventure|spectator|0..3&gt; [цель]</code> · <code>/gm0</code>..<code>/gm3</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.gamemode</code></td><td><span class="ru">Смена режима игры себе или игроку + открывает <code>F3+F4</code></span><span class="en">Changes gamemode and unlocks client <code>F3+F4</code> switcher</span></td></tr>
+          <tr data-cat="world"><td><code>/tp [цель] &lt;x y z | игрок&gt;</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.tp</code></td><td><span class="ru">Телепортация по координатам или к другому игроку</span><span class="en">Teleport to coordinates or another player</span></td></tr>
+          <tr data-cat="world"><td><code>/give [цель] &lt;предмет|id&gt; [кол-во]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.give</code></td><td><span class="ru">Выдача предметов игроку</span><span class="en">Gives items to a player</span></td></tr>
+          <tr data-cat="world"><td><code>/clear [цели] [предмет] [макс]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.clear</code></td><td><span class="ru">Очистка инвентаря</span><span class="en">Clears items from inventory</span></td></tr>
+          <tr data-cat="world"><td><code>/effect give|clear &lt;цели&gt; &lt;эффект&gt; [сек] [уровень]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.effect</code></td><td><span class="ru">Выдача или снятие эффектов зелий</span><span class="en">Applies or clears status effects</span></td></tr>
+          <tr data-cat="world"><td><code>/experience</code> · <code>/xp add|set|query &lt;цель&gt; &lt;число&gt; [points|levels]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.xp</code></td><td><span class="ru">Управление опытом и уровнями игрока</span><span class="en">Adds, sets, or queries player XP/levels</span></td></tr>
+          <tr data-cat="world"><td><code>/kill [цель|селектор]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.kill</code></td><td><span class="ru">Убийство выбранных целей / сущностей</span><span class="en">Kills entities or players</span></td></tr>
+          <tr data-cat="world"><td><code>/title &lt;цель&gt; title|subtitle|actionbar|times|clear ...</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.title</code></td><td><span class="ru">Вывод заголовков и actionbar на экран игрока</span><span class="en">Displays screen titles and actionbar messages</span></td></tr>
+          <tr data-cat="world"><td><code>/time set|add|query &lt;значение|day|noon|night|midnight&gt;</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.time</code></td><td><span class="ru">Управление временем мира</span><span class="en">Controls world time</span></td></tr>
+          <tr data-cat="world"><td><code>/weather clear|rain|thunder [сек]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.weather</code></td><td><span class="ru">Смена погоды на сервере</span><span class="en">Changes server weather</span></td></tr>
+          <tr data-cat="world"><td><code>/difficulty &lt;peaceful|easy|normal|hard&gt;</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.difficulty</code></td><td><span class="ru">Смена сложности мира</span><span class="en">Changes world difficulty</span></td></tr>
+          <tr data-cat="world"><td><code>/gamerule &lt;doMobLoot|doEntityDrops|mobGriefing&gt; [true|false]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.gamerule</code></td><td><span class="ru">Чтение и изменение правил мира</span><span class="en">Reads or modifies supported gamerules</span></td></tr>
+          <tr data-cat="world"><td><code>/say &lt;текст&gt;</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.say</code></td><td><span class="ru">Объявление всем игрокам в чат</span><span class="en">Server-wide announcement</span></td></tr>
+          <tr data-cat="world"><td><code>/setblock &lt;x y z&gt; &lt;блок&gt; [replace|keep|destroy]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.setblock</code></td><td><span class="ru">Установка блока по координатам</span><span class="en">Places a block at coordinates</span></td></tr>
+          <tr data-cat="world"><td><code>/setworldspawn</code> · <code>/setspawn</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.setworldspawn</code></td><td><span class="ru">Установка точки спавна мира</span><span class="en">Sets the world spawn location</span></td></tr>
+          <tr data-cat="world"><td><code>/nether</code> · <code>/end</code> · <code>/overworld</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.nether</code></td><td><span class="ru">Быстрая телепортация между измерениями (использует <code>zevvoryn.command.end</code> / <code>.overworld</code>)</span><span class="en">Dimension teleport (<code>.nether</code> / <code>.end</code> / <code>.overworld</code>)</span></td></tr>
+          <tr data-cat="world"><td><code>/summon &lt;тип|id&gt; [кол-во]</code> · <code>/mob &lt;имя&gt; [кол-во]</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.summon</code></td><td><span class="ru">Спавн сущностей и мобов</span><span class="en">Spawns entities or mobs</span></td></tr>
+          <tr data-cat="world"><td><code>/killall</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.killall</code></td><td><span class="ru">Удаление всех заспавненных сущностей/мобов</span><span class="en">Removes spawned entities/mobs</span></td></tr>
+          <tr data-cat="world"><td><code>/locate &lt;структура&gt;</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.locate</code></td><td><span class="ru">Поиск ближайшей структуры (деревня, крепость и т.д.)</span><span class="en">Finds the nearest structure</span></td></tr>
+          <tr data-cat="world"><td><code>/seed</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.seed</code></td><td><span class="ru">Показывает сид мира</span><span class="en">Displays the world seed</span></td></tr>
+          <tr data-cat="world"><td><code>/tps</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.tps</code></td><td><span class="ru">Включает/выключает BossBar с текущим TPS и MSPT</span><span class="en">Toggles live TPS/MSPT bossbar overlay</span></td></tr>
+          <tr data-cat="world"><td><code>/digdebug</code> · <code>/slimechunk</code> · <code>/warprandomtick &lt;N&gt;</code></td><td><span class="lvl lvl-2">2</span></td><td><code class="perm-copy">zevvoryn.command.digdebug</code></td><td><span class="ru">Отладочные инструменты: время копания, slime-чанк, тики роста</span><span class="en">Debug tools (digging time, slime chunks, random tick warp)</span></td></tr>
+
+          <!-- OP 3 / Moderation -->
+          <tr data-cat="mod"><td><code>/kick &lt;ник&gt; [причина]</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.kick</code></td><td><span class="ru">Отключение игрока от сервера</span><span class="en">Disconnects a player from the server</span></td></tr>
+          <tr data-cat="mod"><td><code>/ban &lt;ник&gt; [причина]</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.ban</code></td><td><span class="ru">Блокировка игрока по нику</span><span class="en">Bans a player by username</span></td></tr>
+          <tr data-cat="mod"><td><code>/pardon &lt;ник&gt;</code> · <code>/unban &lt;ник&gt;</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.pardon</code></td><td><span class="ru">Снятие бана с игрока</span><span class="en">Unbans a player</span></td></tr>
+          <tr data-cat="mod"><td><code>/banlist</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.banlist</code></td><td><span class="ru">Просмотр списка заблокированных игроков</span><span class="en">Displays banned players</span></td></tr>
+          <tr data-cat="mod"><td><code>/op &lt;ник&gt; [1-4]</code> · <code>/deop &lt;ник&gt;</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.op</code></td><td><span class="ru">Выдача/снятие OP уровня 1..4 с живым обновлением дерева команд</span><span class="en">Grants/revokes operator status with live tree sync</span></td></tr>
+          <tr data-cat="mod"><td><code>/ops</code> · <code>/whitelist ...</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.whitelist</code></td><td><span class="ru">Просмотр операторов (<code>zevvoryn.command.ops</code>) и белый список</span><span class="en">Lists operators / manages whitelist</span></td></tr>
+
+          <!-- OP 4 / Server Lifecycle -->
+          <tr data-cat="server"><td><code>/save-all</code> · <code>/save</code></td><td><span class="lvl lvl-4">4</span></td><td><code class="perm-copy">zevvoryn.command.save-all</code></td><td><span class="ru">Принудительное сохранение мира, сундуков, сущностей и игроков на диск</span><span class="en">Saves world chunks, entities, and players to disk</span></td></tr>
+          <tr data-cat="server"><td><code>/reload</code></td><td><span class="lvl lvl-4">4</span></td><td><code class="perm-copy">zevvoryn.command.reload</code></td><td><span class="ru">Мягкий рестарт: сохраняет мир, перечитывает конфиги, права ZevvorynPerms и плагины</span><span class="en">Soft restart: saves world, reloads configs, ZevvorynPerms, and plugins</span></td></tr>
+          <tr data-cat="server"><td><code>/stop</code></td><td><span class="lvl lvl-4">4</span></td><td><code class="perm-copy">zevvoryn.command.stop</code></td><td><span class="ru">Корректная остановка сервера с сохранением мира</span><span class="en">Gracefully saves and stops the server</span></td></tr>
+          <tr data-cat="server"><td><code>/crash</code></td><td><span class="lvl lvl-4">4</span></td><td><code class="perm-copy">zevvoryn.command.crash</code></td><td><span class="ru">Тестовый аварийный останов для отладки</span><span class="en">Intentional test abort for diagnostics</span></td></tr>
+
+          <!-- MiniEdit -->
+          <tr data-cat="miniedit"><td><code>//wand</code> · <code>//pos1</code> · <code>//pos2</code> · <code>/pso</code></td><td><span class="lvl lvl-2">OP / Node</span></td><td><code class="perm-copy">zevvoryn.miniedit.use</code></td><td><span class="ru">Выдача жезла выделения и установка углов кубоида (требует <code>enable-mini-edit=true</code>)</span><span class="en">Selection axe and cuboid corners</span></td></tr>
+          <tr data-cat="miniedit"><td><code>//set &lt;блок&gt;</code> · <code>//replace &lt;из&gt; &lt;в&gt;</code> · <code>//walls &lt;блок&gt;</code></td><td><span class="lvl lvl-2">OP / Node</span></td><td><code class="perm-copy">zevvoryn.miniedit.use</code></td><td><span class="ru">Массовое заполнение, замена блоков и возведение стен в регионе</span><span class="en">Fill, replace, and walls inside cuboid selection</span></td></tr>
+          <tr data-cat="miniedit"><td><code>//copy</code> · <code>//paste</code> · <code>//rotate</code> · <code>//undo</code> · <code>//redo</code></td><td><span class="lvl lvl-2">OP / Node</span></td><td><code class="perm-copy">zevvoryn.miniedit.use</code></td><td><span class="ru">Буфер обмена регионов, поворот и откат/повтор операций MiniEdit</span><span class="en">Clipboard copy/paste/rotate and undo/redo history</span></td></tr>
+
+          <!-- ZevvorynPerms & Auth -->
+          <tr data-cat="auth"><td><code>/zp help|reload|check|parse|user|group ...</code> · <code>/zevperms</code></td><td><span class="lvl lvl-3">3</span></td><td><code class="perm-copy">zevvoryn.command.zp</code></td><td><span class="ru">Полное управление группами, правами, титулами, плейсхолдерами (см. <a href="/Zevvoryn/help/ZevvorynPerms">подробный гайд ZP</a>)</span><span class="en">Full ZevvorynPerms group/user/meta management</span></td></tr>
+          <tr data-cat="auth"><td><code>/zp start</code> · <code>/zp stop</code> · <code>/zp status</code> · <code>/zp load &lt;код&gt;</code></td><td><span class="lvl lvl-3">3 / Node</span></td><td><code class="perm-copy">zevvorynperms.web</code></td><td><span class="ru">Запуск встроенного веб-редактора прав и применение снапшотов</span><span class="en">Controls built-in ZevvorynPerms web editor</span></td></tr>
+          <tr data-cat="auth"><td><code>/register &lt;пароль&gt;</code> · <code>/login &lt;пароль&gt;</code></td><td><span class="lvl lvl-0">0</span></td><td><code class="perm-copy">zevvoryn.login</code></td><td><span class="ru">Регистрация и вход (когда <code>enable-login-authentication=true</code>; узел настраивается в <code>misc.settings</code>)</span><span class="en">Account registration and login when auth is enabled</span></td></tr>
+          <tr data-cat="auth"><td><code>/auth 2fa [setup|confirm|link]</code></td><td><span class="lvl lvl-0">Node</span></td><td><code class="perm-copy">zevvoryn.2fa</code></td><td><span class="ru">Настройка двухфакторной защиты (Telegram / TOTP)</span><span class="en">Two-factor authentication commands</span></td></tr>
+          <tr data-cat="auth"><td><code>/auth reload|reset|...</code> · <code>/z auth ...</code> · <code>/z permission grant|revoke ...</code></td><td><span class="lvl lvl-3">OP / Node</span></td><td><code class="perm-copy">zevvoryn.admin.permission</code></td><td><span class="ru">Администрирование авторизации и быстрая выдача прав через <code>/z permission</code></span><span class="en">Auth administration and quick <code>/z permission</code> management</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span><a href="/Zevvoryn/help/ZevvorynPerms">→ ZevvorynPerms (/zp)</a></span>
+      <span><a href="/Zevvoryn/help/configs">→ <span class="ru">Все ключи конфигов</span><span class="en">All Config Keys</span></a></span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('zev_lang');
+    if (saved === 'en' || saved === 'ru') root.dataset.lang = saved;
+    document.getElementById('langBtn').onclick = () => {
+      root.dataset.lang = root.dataset.lang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('zev_lang', root.dataset.lang);
+    };
+
+    let activeCat = 'all';
+    const searchInput = document.getElementById('searchInput');
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('#cmdTable tbody tr').forEach((tr) => {
+        const catOk = activeCat === 'all' || tr.dataset.cat === activeCat;
+        const txtOk = !q || tr.innerText.toLowerCase().includes(q);
+        tr.style.display = (catOk && txtOk) ? '' : 'none';
+      });
+    }
+    searchInput.addEventListener('input', applyFilter);
+    document.querySelectorAll('#filters .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        applyFilter();
+      });
+    });
+
+    document.querySelectorAll('.perm-copy').forEach((el) => {
+      el.title = 'Click to copy node';
+      el.addEventListener('click', async () => {
+        const raw = el.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(raw);
+          const prev = raw;
+          el.textContent = root.dataset.lang === 'en' ? 'Copied: ' + prev : 'Скопировано: ' + prev;
+          setTimeout(() => { el.textContent = prev; }, 1000);
+        } catch {}
+      });
+    });
+  </script>
+  <script src="/Zevvoryn/help/assets/theme.js"></script>
+</body>
+</html>
