@@ -189,6 +189,10 @@ a:hover { text-decoration: underline; }
   margin: 16px 0;
 }
 
+.grid > *, .card {
+  min-width: 0;
+}
+
 .card {
   display: block;
   background: var(--bg);
@@ -281,6 +285,24 @@ code {
   color: var(--text);
 }
 
+.code-box {
+  position: relative;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 10px 0 14px;
+  overflow: hidden;
+}
+
+.code-box pre {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 38px 16px 14px 16px;
+  overflow-x: auto;
+}
+
 pre {
   position: relative;
   background: var(--bg-subtle);
@@ -302,13 +324,14 @@ pre code {
 
 .copy-btn {
   position: absolute;
-  top: 8px;
+  top: 7px;
   right: 8px;
+  z-index: 2;
   background: var(--bg);
   color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 3px 8px;
+  padding: 3px 9px;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;

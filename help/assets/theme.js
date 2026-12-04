@@ -50,4 +50,15 @@
 
   syncLabel();
   document.body.appendChild(btn);
+
+  // Move copy buttons out of horizontally scrollable <pre> into a non-overlapping header lane
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var copyBtn = pre.querySelector('.copy-btn, [data-copy]');
+    if (!copyBtn || !pre.parentNode) return;
+    var box = document.createElement('div');
+    box.className = 'code-box';
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(copyBtn);
+    box.appendChild(pre);
+  });
 })();
