@@ -7,7 +7,7 @@ Optional plugin runtimes: C++, Luau, and Java/JNI.
 
 [Русский](README.ru.md) · **English**
 
-📚 **Docs & Guides:** [Help Hub](help/) · [All Commands &amp; Permissions](help/commands) · [Configs](help/configs) · [ZevvorynPerms (/zp) &amp; Placeholders](help/ZevvorynPerms) · [Guide 1: Setup &amp; Configs](help/1) · [Guide 2: Admin &amp; MiniEdit](help/2) · [Other &amp; FAQ](help/other)
+📚 **Docs & Guides:** [Online Help Hub](https://zevvoryn.github.io/Zevvoryn/help/) ([repo](help/)) · [All Commands &amp; Permissions](https://zevvoryn.github.io/Zevvoryn/help/commands) · [Configs](https://zevvoryn.github.io/Zevvoryn/help/configs) · [ZevvorynPerms (/zp) &amp; Placeholders](https://zevvoryn.github.io/Zevvoryn/help/ZevvorynPerms) · [Guide 1: Setup &amp; Configs](https://zevvoryn.github.io/Zevvoryn/help/1) · [Guide 2: Admin &amp; MiniEdit](https://zevvoryn.github.io/Zevvoryn/help/2) · [Other &amp; FAQ](https://zevvoryn.github.io/Zevvoryn/help/other)
 
 ![version](https://img.shields.io/badge/version-0.2.0--alpha-orange)
 ![status](https://img.shields.io/badge/status-alpha%20%C2%B7%20unstable-red)
@@ -418,7 +418,7 @@ Open TCP port `25565` in the Windows firewall.
 
 ## Documentation Hub (`/help`) &amp; ZevvorynPerms
 
-Interactive web documentation (with Dark/Light theme and RU/EN toggle) is available under [`help/`](help/):
+Interactive web documentation (with Dark/Light theme and RU/EN toggle) is available online at **https://zevvoryn.github.io/Zevvoryn/help/** and in the repository under [`help/`](help/):
 
 - [All Commands &amp; Permission Nodes (`/help/commands`)](help/commands) — searchable table of every built-in command, OP level (`0..4`), MiniEdit commands, and `zevvoryn.command.*` / `minecraft.command.*` nodes.
 - [ZevvorynPerms (`/help/ZevvorynPerms`)](help/ZevvorynPerms) — full `/zp` &amp; `/zevperms` guide, permission inheritance &amp; group weights, left prefixes &amp; right-side suffix titles (`meta setprefix` / `meta setsuffix`), built-in web editor (`/zp start` + `/zp load <code>`), live command tree &amp; `F3+F4` sync, and `%zevvorynperms_*%` / `%zp_*%` placeholders (for `misc/tab.properties`, custom TAB, and right-side Scoreboard sidebars).

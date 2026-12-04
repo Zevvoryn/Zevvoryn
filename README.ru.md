@@ -7,7 +7,7 @@
 
 **Русский** · [English](README.md)
 
-📚 **Документация:** [Раздел Help](help/) · [Все команды и права](help/commands) · [Конфиги](help/configs) · [ZevvorynPerms (/zp), титулы и плейсхолдеры](help/ZevvorynPerms) · [Гайд 1: Старт и конфиги](help/1) · [Гайд 2: Админ и MiniEdit](help/2) · [Плагины и FAQ](help/other)
+📚 **Документация:** [Онлайн Help Hub](https://zevvoryn.github.io/Zevvoryn/help/) ([в репо](help/)) · [Все команды и права](https://zevvoryn.github.io/Zevvoryn/help/commands) · [Конфиги](https://zevvoryn.github.io/Zevvoryn/help/configs) · [ZevvorynPerms (/zp), титулы и плейсхолдеры](https://zevvoryn.github.io/Zevvoryn/help/ZevvorynPerms) · [Гайд 1: Старт и конфиги](https://zevvoryn.github.io/Zevvoryn/help/1) · [Гайд 2: Админ и MiniEdit](https://zevvoryn.github.io/Zevvoryn/help/2) · [Плагины и FAQ](https://zevvoryn.github.io/Zevvoryn/help/other)
 
 ![version](https://img.shields.io/badge/version-0.2.0--alpha-orange)
 ![status](https://img.shields.io/badge/status-alpha%20%C2%B7%20unstable-red)
@@ -409,7 +409,7 @@ DiscrordBotRcon/  Discord-бот и веб-панель (Node.js)
 
 ## Документация (`/help`) и ZevvorynPerms
 
-Подробные гайды (с тёмной/светлой темой и переключением RU/EN) вынесены в раздел [`help/`](help/):
+Подробные интерактивные гайды (с тёмной/светлой темой и переключением RU/EN) доступны онлайн на **https://zevvoryn.github.io/Zevvoryn/help/** и в папке [`help/`](help/):
 
 - [Все команды сервера и права (`/help/commands`)](help/commands) — полный список команд ядра с фильтрами, уровнями OP (`0..4`), MiniEdit и точными узлами `zevvoryn.command.*` / `minecraft.command.*`.
 - [ZevvorynPerms (`/help/ZevvorynPerms`)](help/ZevvorynPerms) — разбор всех команд `/zp` и `/zevperms`, наследование и веса групп, префиксы слева и **титулы справа** (`meta setsuffix`), веб-редактор (`/zp start`, `/zp load <код>`), мгновенное обновление дерева команд/`F3+F4`, и **плейсхолдеры `%zevvorynperms_*%` / `%zp_*%`** для кастомного TAB и правой панели (Sidebar).
